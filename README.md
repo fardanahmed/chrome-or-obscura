@@ -13,11 +13,11 @@ I took the browser tests of four of my own projects and ran them unchanged, five
 | Review Desk: a person checks what a scanner read | 46 | 46 | 46 | **15** |
 | Stack to Sheet: PDF forms into one spreadsheet | 40 | 40 | 40 | **2** |
 
-In all five rounds the same number of tests passed. Obscura never crashed. The middle column is there to be fair: it is the same Chromium, connected in the way Obscura is. It passes everything, so the connection is not to blame.
+In all five rounds the same number of tests passed. I saw no crash of Obscura. Six of its failures come from a switch in my tests that only Chromium knows. The middle column is there to be fair: it is the same Chromium, connected in the way Obscura is. It passes everything, so the connection is not to blame.
 
 ## Use it, or not?
 
-**Worth a try** for reading pages: open, wait, find by role and text, click, type, read what is there. Most of the time it needs about a third of the memory, at its peak not always. I judge this from the tests that pass; I did not measure reading alone.
+**Worth a try** for reading pages: open, wait, find by role and text, click, type, read what is there. On the portfolio it needed about a third of the memory. I judge this from the tests that pass; I did not measure reading alone.
 
 **Not yet** in place of Chrome in a test suite, when the tests
 
@@ -26,13 +26,13 @@ In all five rounds the same number of tests passed. Obscura never crashed. The m
 - jump to a place on a page, or go back and expect to be where they were,
 - hold back or replace scripts with `page.route`,
 - switch JavaScript off,
-- measure the layout. A page can look right and still not be where Chrome puts it.
+- measure the layout. Some differences were one pixel, others put a button outside the screen.
 
 ## Time and memory
 
 | | Chromium | Chromium over CDP | Obscura |
 |---|---|---|---|
-| Memory, portfolio: middle, highest | 203, 303 MB | 203, 314 MB | **74, 117 MB** |
+| Memory, portfolio: median, peak | 203, 303 MB | 203, 314 MB | **74, 117 MB** |
 | Memory, Review Desk | 240, 407 MB | 243, 418 MB | **77, 314 MB** |
 | Memory, One Column | 254, 371 MB | 253, 388 MB | **69, 102 MB** |
 | Memory, Stack to Sheet | 246, 442 MB | 247, 439 MB | **78, 108 MB** |
@@ -40,7 +40,9 @@ In all five rounds the same number of tests passed. Obscura never crashed. The m
 | The 9 of One Column | 9.5 s | 9.6 s | 9.8 s |
 | The 15 of Review Desk | 8.6 s | 9.2 s | 9.3 s |
 
-Middle of five rounds. On the portfolio Obscura was faster in all five, on the others there is no difference worth a word. Only tests that pass everywhere count, because a test that fails waits up to 30 seconds. Obscura has one disadvantage in these times: after a failed test Playwright starts a new browser.
+Each number is the median of five rounds. The memory is that of the whole run, and Obscura did less work in it, because a test that fails stops early. So only the portfolio, where 72 of 89 pass, is a fair guide.
+
+On the portfolio Obscura was faster in all five rounds. On One Column and Review Desk it was usually a little slower, by less than a second. Stack to Sheet has no row, because only two tests pass. Only tests that pass everywhere count, because a test that fails waits up to 30 seconds. One thing may count against Obscura here: after a failed test Playwright starts a new browser.
 
 ## What stops the tests
 
@@ -54,13 +56,13 @@ A test stops at its first problem, so there may be more behind it.
 | The layout is different |  |  | 8 |  | "long-tail CSS" is on their list of limits |
 | No download event | | 1 | 4 | | [#1541](https://github.com/h4ckf0r0day/obscura/issues/1541) |
 | `fetch()` of a `data:` address | | | 2 | 1 | [#907](https://github.com/h4ckf0r0day/obscura/issues/907) |
-| A PDF in the size the page asks for. It says so clearly |  | 1 |  |  | on their list of limits |
+| A PDF in the size the page asks for. It says so clearly |  | 1 |  |  | not found |
 | Tab moves no focus | | | 1 | 1 | a fix, [#1354](https://github.com/h4ckf0r0day/obscura/pull/1354), was closed without a merge |
 | `page.route` doesn't hold back a script, or replace a module | | | 1 | 1 | [#643](https://github.com/h4ckf0r0day/obscura/issues/643) is close |
 | JavaScript can't be switched off | | | 1 | 1 | not found |
 | `<meta http-equiv="refresh">`, `animationend`, "back" at the old place, list of loaded files | 2 | | 1 | 1 | [#2006](https://github.com/h4ckf0r0day/obscura/issues/2006), [#2034](https://github.com/h4ckf0r0day/obscura/issues/2034), the others not found |
 | My test starts Chromium with a switch that Obscura can't know | 1 | 1 | 1 | 3 | not their fault |
-| Not looked into | 4 | 9 |  |  | |
+| Not looked into. At least one of these waits for a file chooser | 4 | 9 |  |  | |
 
 "Not found" means: not in their issues when I searched on 26 December 2026.
 
@@ -81,7 +83,7 @@ One of these looked like the whole story of Stack to Sheet: the style rule that 
 | A link to `#down`, 3,000 pixels below | goes there | stays at the top |
 | `javaScriptEnabled: false` | scripts don't run | scripts run |
 
-The list is made of things that failed, so 6 of 27 is no grade.
+The list is made of things that failed, so 6 of 27 is not a score.
 
 ## How it was done
 
