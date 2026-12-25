@@ -1,0 +1,336 @@
+{
+ "project": "one-column",
+ "column": "obscura",
+ "round": 2,
+ "passed": 9,
+ "skipped": 0,
+ "of": 43,
+ "seconds": 159,
+ "mb": {
+  "median": 70,
+  "highest": 105
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "large-letters.spec.js > letters twice as big fit a phone",
+   "status": "failed",
+   "ms": 289,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"32px\"\nReceived: \"16px\"\n\n  10 |       await page.goto('/?new');\n  11 |       await page.goto(address);\n> 12 |       expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');\n     |                                                                                              ^\n  13 |       await (address === '/' ? expect(page.locator('.glass')).toBeVisible() : expect(page.locator('#verdict')).toContainText('Reads straight down'));\n  14 |       if (address !== '/') await page.click('summary');\n  15 |       // Nothing wider than the screen, and no field or button that cuts its own words.\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/large-letters.spec.js:12:94"
+   ]
+  },
+  {
+   "test": "page.spec.js > the saved PDF reads back in the same order",
+   "status": "failed",
+   "ms": 411,
+   "errors": [
+    "Error: page.pdf: Protocol error (Page.printToPDF): Page.printToPDF does not yet support CSS @page sizing (preferCSSPageSize=true)\n\n  42 |   await write(page);\n  43 |   const written = words(await page.locator('#read').textContent());\n> 44 |   const pdf = await page.pdf({ preferCSSPageSize: true });\n     |                          ^\n  45 |   await page.setInputFiles('#file', pdfFile(pdf));\n  46 |   await expect(verdict(page)).toHaveText('Your PDF: reads in order');\n  47 |   await expect(problems(page)).toHaveCount(0);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:44:26"
+   ]
+  },
+  {
+   "test": "page.spec.js > the preview has as many pages as the PDF",
+   "status": "failed",
+   "ms": 5475,
+   "errors": [
+    "Error: expect(locator).not.toHaveCount(expected) failed\n\nLocator:  locator('.tool .paper')\nExpected: not 1\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"not toHaveCount\" locator('.tool .paper') with timeout 5000ms\n  - waiting for locator('.tool .paper')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  53 |   await write(page);\n  54 |   await page.fill('#text', `# Long\\n\\na@b.co · +1 555 0100\\n\\n## Experience\\n${long.join('\\n')}\\n## Education\\nx\\n## Skills\\ny`);\n> 55 |   await expect(papers(page)).not.toHaveCount(1);\n     |                                  ^\n  56 |   const shown = await papers(page).count();\n  57 |   const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');\n  58 |   expect(shown).toBe(pdf.match(/\\/Type \\/Page\\b/g).length);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:55:34"
+   ]
+  },
+  {
+   "test": "page.spec.js > the sample in the page is what the tool says about it today",
+   "status": "failed",
+   "ms": 297,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:69:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > every finding shows the words it is about, and the text marks what stood in the right column",
+   "status": "passed",
+   "ms": 194
+  },
+  {
+   "test": "page.spec.js > the text comes out line by line, and each line from the right column with its arrow",
+   "status": "passed",
+   "ms": 5172
+  },
+  {
+   "test": "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
+   "status": "failed",
+   "ms": 5914,
+   "errors": [
+    "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#along')\nExpected: \"Line 2 of 16: queue-lite, a small job queue\"\nReceived: \"Line 1 of 16: Things I made\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#along') with timeout 5000ms\n  - waiting for locator('#along')\n    14 × locator resolved to <input max=\"15\" id=\"along\" value=\"15\" type=\"range\" aria-valuetext=\"Line 1 of 16: Things I made\"/>\n       - unexpected value \"Line 1 of 16: Things I made\"\n\n\n  112 |   for (const [i, text] of texts.entries()) {\n  113 |     if (i) await slider.press('ArrowRight');\n> 114 |     await expect(slider).toHaveAttribute('aria-valuetext', `Line ${i + 1} of 16: ${text}`);\n      |                          ^\n  115 |     expect((await out(page))[0], text).toBe(i + 1);\n  116 |   }\n  117 |   await slider.press('ArrowRight');\n    at /home/runner/work/chrome-or-obscura/chrom"
+   ]
+  },
+  {
+   "test": "page.spec.js > on a small laptop the whole example is in the first screen",
+   "status": "passed",
+   "ms": 185
+  },
+  {
+   "test": "page.spec.js > a wrong file while the text comes out: the answer has its place already, and the sample is complete",
+   "status": "failed",
+   "ms": 213,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:132:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > for people who want no motion, everything has come out at once",
+   "status": "passed",
+   "ms": 230
+  },
+  {
+   "test": "page.spec.js > without the script the sample is complete",
+   "status": "passed",
+   "ms": 244
+  },
+  {
+   "test": "page.spec.js > when the script does not come, the sample is there after three seconds",
+   "status": "failed",
+   "ms": 239,
+   "errors": [
+    "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"0\",\n-   \"0\",\n+   \"1\",\n+   \"1\",\n  ]\n\n  163 |   await page.reload();\n  164 |   const opacity = () => page.evaluate(() => ['.tool .paper svg', '#got'].map((part) => getComputedStyle(document.querySelector(part)).opacity));\n> 165 |   expect(await opacity()).toEqual(['0', '0']);\n      |                           ^\n  166 |   await expect.poll(opacity).toEqual(['1', '1']);\n  167 | });\n  168 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:165:27"
+   ]
+  },
+  {
+   "test": "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
+   "status": "failed",
+   "ms": 328,
+   "errors": [
+    "Error: at 390\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  180 |     const [tint, glass, first, last] = await Promise.all([page.locator('.close > i'), page.locator('.glass'), page.locator('.hop').first(), page.locator('.hop').last()].map(boxOf));\n  181 |     expect(glass.left >= tint.right || glass.top >= tint.bottom, `at ${width}`).toBe(true);\n> 182 |     expect(first.top > tint.top && last.bottom < tint.bottom && first.right <= tint.left, `at ${width}`).toBe(true);\n      |                                                                                                          ^\n  183 |   }\n  184 | });\n  185 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:182:106"
+   ]
+  },
+  {
+   "test": "page.spec.js > the sample comes back as it was, from a PDF and from the text box",
+   "status": "failed",
+   "ms": 237,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:200:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > the line of a resume written here goes from line to line, also after typing",
+   "status": "failed",
+   "ms": 5328,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 33\nReceived: 34\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  221 |   };\n  222 |   await write(page);\n> 223 |   await expect(same).toPass({ timeout: 5000 }); // Until the letters are there, a line can break in another place.\n      |                      ^\n  224 |   await page.fill('#text', (await page.inputValue('#text')).replace('graduated May 2024', 'graduated May 2025'));\n  225 |   await expect(papers(page).locator('.flow')).toContainText('May 2025');\n  226 |   await expect(same).toPass({ timeout: 5000 });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:223:22"
+   ]
+  },
+  {
+   "test": "page.spec.js > the number of a problem is on the line, where the problem is",
+   "status": "failed",
+   "ms": 280,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:230:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > the line never runs through a word",
+   "status": "timedOut",
+   "ms": 30100,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.evaluate: Test timeout of 30000ms exceeded.\n\n  255 |   expect(files.length).toBeGreaterThan(20);\n  256 |   for (const file of [SAMPLE, ...files]) {\n> 257 |     const crossed = await page.evaluate(async (data) => {\n      |                                ^\n  258 |       const [{ loadPdfjs, readPdf }, { wayThrough }] = await Promise.all([import('./pdf.js'), import('./way.js')]);\n  259 |       const { pages } = await readPdf(await loadPdfjs(), Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0)));\n  260 |       return pages.flatMap(({ lines, width }) => {\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:257:32"
+   ]
+  },
+  {
+   "test": "page.spec.js > a second PDF replaces the numbers of the first, each on its own page",
+   "status": "failed",
+   "ms": 226,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:276:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > the line draws itself for every new page, and is there at once for people who want no motion",
+   "status": "failed",
+   "ms": 237,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:290:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > the main button is on the first screen",
+   "status": "passed",
+   "ms": 836
+  },
+  {
+   "test": "page.spec.js > beside a long resume the whole left column can be read",
+   "status": "failed",
+   "ms": 5578,
+   "errors": [
+    "Error: expect(locator).not.toHaveCount(expected) failed\n\nLocator:  locator('.tool .paper')\nExpected: not 1\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"not toHaveCount\" locator('.tool .paper') with timeout 5000ms\n  - waiting for locator('.tool .paper')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  319 |   await write(page);\n  320 |   await page.fill('#text', '# Alex Rivera\\n\\n' + '## Work\\n\\n### Job | Shop\\n- Did it\\n\\n'.repeat(60));\n> 321 |   await expect(papers(page)).not.toHaveCount(1);\n      |                                  ^\n  322 |   await expect(page.locator('#problems li').last()).not.toBeInViewport();\n  323 |   await page.mouse.move(1200, 300); // Over the page, because the text box scrolls by itself.\n  324 |   const { bottom } = await page.locator('.side').evaluate((side) => side.getBoundingClientRect());\n    at /home/runner/work/chrome-or-ob"
+   ]
+  },
+  {
+   "test": "page.spec.js > the address keeps the place, also after a PDF",
+   "status": "failed",
+   "ms": 600,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:336:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > a broken file is explained and the resume stays",
+   "status": "failed",
+   "ms": 217,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:359:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > a scanned page behind a page of text is named, and shown",
+   "status": "failed",
+   "ms": 228,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:381:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > an Urdu PDF reads in the right order",
+   "status": "failed",
+   "ms": 306,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:400:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > joined letters keep their order in a PDF of an office program",
+   "status": "failed",
+   "ms": 226,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:432:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > an empty page, drawn letters and a form are told apart",
+   "status": "failed",
+   "ms": 225,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:448:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > a browser without the newest functions can read a PDF",
+   "status": "failed",
+   "ms": 238,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:462:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > a file opened before the letters have arrived is kept",
+   "status": "failed",
+   "ms": 422,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at early (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:471:5)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:478:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > the line is drawn again when the letters have arrived",
+   "status": "failed",
+   "ms": 5420,
+   "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('.tool .before')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('.tool .before') with timeout 5000ms\n  - waiting for locator('.tool .before')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  489 |   await papers(page).evaluate((paper) => paper.classList.add('before'));\n  490 |   arrive();\n> 491 |   await expect(page.locator('.tool .before')).toHaveCount(0);\n      |                                               ^\n  492 |   await expect(papers(page).locator('h1')).toHaveText('Alex Rivera');\n  493 | });\n  494 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:491:47"
+   ]
+  },
+  {
+   "test": "page.spec.js > a file chosen before the script has arrived is opened",
+   "status": "failed",
+   "ms": 318,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:498:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > a reader that does not load leaves the page alone",
+   "status": "failed",
+   "ms": 236,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:505:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > a slow PDF does not replace what was opened after it",
+   "status": "failed",
+   "ms": 313,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:514:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > typing updates the page, and the text is there after a reload",
+   "status": "passed",
+   "ms": 668
+  },
+  {
+   "test": "page.spec.js > a PDF opened right after a text file stays",
+   "status": "failed",
+   "ms": 186,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:537:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > opening a text file can be undone",
+   "status": "failed",
+   "ms": 216,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:543:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > a file can be dropped anywhere, and dragged text is left alone",
+   "status": "failed",
+   "ms": 222,
+   "errors": [
+    "Error: page.evaluate: ReferenceError: DataTransfer is not defined\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:4:26)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at eval (<anonymous>:4:26)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at drop (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:552:40)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:560:16"
+   ]
+  },
+  {
+   "test": "page.spec.js > saving: the PDF gets the name of the person, and the text is a file too",
+   "status": "timedOut",
+   "ms": 30064,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n\n  590 |   expect(await page.evaluate(() => window.printedAs)).toBe('Grace Hopper - Resume');\n  591 |   expect(await page.title()).toBe(title);\n> 592 |   const file = page.waitForEvent('download');\n      |                     ^\n  593 |   await page.click('#download');\n  594 |   expect((await file).suggestedFilename()).toBe('resume.md');\n  595 |   expect(readFileSync(await (await file).path(), 'utf8')).toBe(await page.inputValue('#text'));\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:592:21"
+   ]
+  },
+  {
+   "test": "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample",
+   "status": "timedOut",
+   "ms": 30116,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"filechooser\"\n============================================================\n\n  599 |   const line = page.locator('.tool .paper svg');\n  600 |   await write(page);\n> 601 |   const chooser = page.waitForEvent('filechooser');\n      |                        ^\n  602 |   await page.click('text=Check a PDF');\n  603 |   await chooser;\n  604 |   await page.uncheck('#line');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:601:24"
+   ]
+  },
+  {
+   "test": "page.spec.js > it works without storage, as in some private windows",
+   "status": "passed",
+   "ms": 657
+  },
+  {
+   "test": "page.spec.js > nothing is sent anywhere",
+   "status": "failed",
+   "ms": 333,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:621:3"
+   ]
+  },
+  {
+   "test": "page.spec.js > no accessibility problems, and it fits every width",
+   "status": "failed",
+   "ms": 2596,
+   "errors": [
+    "Error: page.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input id=\"file\" type=\"file\" accept=\".pdf,.md,.txt\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/one-column/tests/page.spec.js:640:5"
+   ]
+  },
+  {
+   "test": "page.spec.js > nothing jumps while the page loads",
+   "status": "passed",
+   "ms": 919
+  }
+ ]
+}

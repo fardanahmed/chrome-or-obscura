@@ -1,0 +1,231 @@
+{
+ "project": "one-column",
+ "column": "chromium",
+ "round": 3,
+ "passed": 43,
+ "skipped": 0,
+ "of": 43,
+ "seconds": 61,
+ "mb": {
+  "median": 254,
+  "highest": 354
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "large-letters.spec.js > letters twice as big fit a phone",
+   "status": "passed",
+   "ms": 1217
+  },
+  {
+   "test": "page.spec.js > the saved PDF reads back in the same order",
+   "status": "passed",
+   "ms": 948
+  },
+  {
+   "test": "page.spec.js > the preview has as many pages as the PDF",
+   "status": "passed",
+   "ms": 591
+  },
+  {
+   "test": "page.spec.js > the sample in the page is what the tool says about it today",
+   "status": "passed",
+   "ms": 569
+  },
+  {
+   "test": "page.spec.js > every finding shows the words it is about, and the text marks what stood in the right column",
+   "status": "passed",
+   "ms": 254
+  },
+  {
+   "test": "page.spec.js > the text comes out line by line, and each line from the right column with its arrow",
+   "status": "passed",
+   "ms": 5274
+  },
+  {
+   "test": "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
+   "status": "passed",
+   "ms": 1378
+  },
+  {
+   "test": "page.spec.js > on a small laptop the whole example is in the first screen",
+   "status": "passed",
+   "ms": 230
+  },
+  {
+   "test": "page.spec.js > a wrong file while the text comes out: the answer has its place already, and the sample is complete",
+   "status": "passed",
+   "ms": 1086
+  },
+  {
+   "test": "page.spec.js > for people who want no motion, everything has come out at once",
+   "status": "passed",
+   "ms": 306
+  },
+  {
+   "test": "page.spec.js > without the script the sample is complete",
+   "status": "passed",
+   "ms": 400
+  },
+  {
+   "test": "page.spec.js > when the script does not come, the sample is there after three seconds",
+   "status": "passed",
+   "ms": 4141
+  },
+  {
+   "test": "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
+   "status": "passed",
+   "ms": 447
+  },
+  {
+   "test": "page.spec.js > the sample comes back as it was, from a PDF and from the text box",
+   "status": "passed",
+   "ms": 1157
+  },
+  {
+   "test": "page.spec.js > the line of a resume written here goes from line to line, also after typing",
+   "status": "passed",
+   "ms": 730
+  },
+  {
+   "test": "page.spec.js > the number of a problem is on the line, where the problem is",
+   "status": "passed",
+   "ms": 565
+  },
+  {
+   "test": "page.spec.js > the line never runs through a word",
+   "status": "passed",
+   "ms": 7524
+  },
+  {
+   "test": "page.spec.js > a second PDF replaces the numbers of the first, each on its own page",
+   "status": "passed",
+   "ms": 1456
+  },
+  {
+   "test": "page.spec.js > the line draws itself for every new page, and is there at once for people who want no motion",
+   "status": "passed",
+   "ms": 1564
+  },
+  {
+   "test": "page.spec.js > the main button is on the first screen",
+   "status": "passed",
+   "ms": 742
+  },
+  {
+   "test": "page.spec.js > beside a long resume the whole left column can be read",
+   "status": "passed",
+   "ms": 1295
+  },
+  {
+   "test": "page.spec.js > the address keeps the place, also after a PDF",
+   "status": "passed",
+   "ms": 1201
+  },
+  {
+   "test": "page.spec.js > a broken file is explained and the resume stays",
+   "status": "passed",
+   "ms": 1272
+  },
+  {
+   "test": "page.spec.js > a scanned page behind a page of text is named, and shown",
+   "status": "passed",
+   "ms": 1371
+  },
+  {
+   "test": "page.spec.js > an Urdu PDF reads in the right order",
+   "status": "passed",
+   "ms": 1149
+  },
+  {
+   "test": "page.spec.js > joined letters keep their order in a PDF of an office program",
+   "status": "passed",
+   "ms": 735
+  },
+  {
+   "test": "page.spec.js > an empty page, drawn letters and a form are told apart",
+   "status": "passed",
+   "ms": 931
+  },
+  {
+   "test": "page.spec.js > a browser without the newest functions can read a PDF",
+   "status": "passed",
+   "ms": 526
+  },
+  {
+   "test": "page.spec.js > a file opened before the letters have arrived is kept",
+   "status": "passed",
+   "ms": 751
+  },
+  {
+   "test": "page.spec.js > the line is drawn again when the letters have arrived",
+   "status": "passed",
+   "ms": 486
+  },
+  {
+   "test": "page.spec.js > a file chosen before the script has arrived is opened",
+   "status": "passed",
+   "ms": 628
+  },
+  {
+   "test": "page.spec.js > a reader that does not load leaves the page alone",
+   "status": "passed",
+   "ms": 282
+  },
+  {
+   "test": "page.spec.js > a slow PDF does not replace what was opened after it",
+   "status": "passed",
+   "ms": 921
+  },
+  {
+   "test": "page.spec.js > typing updates the page, and the text is there after a reload",
+   "status": "passed",
+   "ms": 593
+  },
+  {
+   "test": "page.spec.js > a PDF opened right after a text file stays",
+   "status": "passed",
+   "ms": 536
+  },
+  {
+   "test": "page.spec.js > opening a text file can be undone",
+   "status": "passed",
+   "ms": 434
+  },
+  {
+   "test": "page.spec.js > a file can be dropped anywhere, and dragged text is left alone",
+   "status": "passed",
+   "ms": 605
+  },
+  {
+   "test": "page.spec.js > saving: the PDF gets the name of the person, and the text is a file too",
+   "status": "passed",
+   "ms": 550
+  },
+  {
+   "test": "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample",
+   "status": "passed",
+   "ms": 415
+  },
+  {
+   "test": "page.spec.js > it works without storage, as in some private windows",
+   "status": "passed",
+   "ms": 679
+  },
+  {
+   "test": "page.spec.js > nothing is sent anywhere",
+   "status": "passed",
+   "ms": 589
+  },
+  {
+   "test": "page.spec.js > no accessibility problems, and it fits every width",
+   "status": "passed",
+   "ms": 9879
+  },
+  {
+   "test": "page.spec.js > nothing jumps while the page loads",
+   "status": "passed",
+   "ms": 1082
+  }
+ ]
+}

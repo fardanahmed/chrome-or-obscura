@@ -1,0 +1,345 @@
+{
+ "project": "stack-to-sheet",
+ "column": "obscura",
+ "round": 1,
+ "passed": 2,
+ "skipped": 0,
+ "of": 40,
+ "seconds": 510,
+ "mb": {
+  "median": 78,
+  "highest": 115
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 448,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"32px\"\nReceived: \"16px\"\n\n  10 |     await page.goto('./');\n  11 |     await page.waitForFunction(() => window.started);\n> 12 |     expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');\n     |                                                                                            ^\n  13 |     await fits(page, width, 'the question');\n  14 |     await page.getByRole('button', { name: /Shown on the form/ }).click();\n  15 |     await fits(page, width, 'answered');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/letters.spec.ts:12:92"
+   ]
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 473,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"32px\"\nReceived: \"16px\"\n\n  10 |     await page.goto('./');\n  11 |     await page.waitForFunction(() => window.started);\n> 12 |     expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');\n     |                                                                                            ^\n  13 |     await fits(page, width, 'the question');\n  14 |     await page.getByRole('button', { name: /Shown on the form/ }).click();\n  15 |     await fits(page, width, 'answered');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/letters.spec.ts:12:92"
+   ]
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 483,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"32px\"\nReceived: \"16px\"\n\n  10 |     await page.goto('./');\n  11 |     await page.waitForFunction(() => window.started);\n> 12 |     expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('32px');\n     |                                                                                            ^\n  13 |     await fits(page, width, 'the question');\n  14 |     await page.getByRole('button', { name: /Shown on the form/ }).click();\n  15 |     await fits(page, width, 'answered');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/letters.spec.ts:12:92"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 280 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30142,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30143,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 360 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30143,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30141,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 600 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30144,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 768 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30143,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 1024 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30144,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 1100 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30147,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 1280 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30151,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30154,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > 1920 px: nothing is cut off, nothing scrolls sideways",
+   "status": "timedOut",
+   "ms": 30143,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:49:7"
+   ]
+  },
+  {
+   "test": "look.spec.ts > the first screen shows the question and its row, the headline, and the button",
+   "status": "passed",
+   "ms": 733
+  },
+  {
+   "test": "look.spec.ts > on a phone the name stays in view while the table moves under it",
+   "status": "failed",
+   "ms": 443,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  23 |     })),\n  24 |   );\n> 25 |   await page.locator('#file').setInputFiles([\n     |   ^\n  26 |     ...files,\n  27 |     {\n  28 |       name: 'a-scan-with-a-very-long-name-from-the-copy-machine.pdf',\n    at own (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:25:3)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:3)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:72:3"
+   ]
+  },
+  {
+   "test": "look.spec.ts > somebody who wants no motion has the whole table at once",
+   "status": "passed",
+   "ms": 271
+  },
+  {
+   "test": "look.spec.ts > the whole way with the keyboard, and it is seen where I am",
+   "status": "failed",
+   "ms": 349,
+   "errors": [
+    "Error: \"Stack to SheetForms on paperFor developersCode on GitHubastro-island,astro-slot,astro-static-slot{display:contents}(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();(function(){function e(t){\"@babel/helpers - typeof\";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Objec"
+   ]
+  },
+  {
+   "test": "look.spec.ts > no faults that a program can find",
+   "status": "timedOut",
+   "ms": 30144,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n   6 | const states = {\n   7 |   'first screen': async () => {},\n>  8 |   answered: (page: Page) => page.getByRole('button', { name: /Shown on the form/ }).click(),\n     |                                                                                     ^\n   9 |   'my own forms': (page: Page) => own(page),\n  10 | };\n  11 | async function own(page: Page) {\n    at Object.answered (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:8:85)\n    at open (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:41:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:136:5"
+   ]
+  },
+  {
+   "test": "look.spec.ts > all text can be read on what is really behind it",
+   "status": "failed",
+   "ms": 682,
+   "errors": [
+    "Error: page.evaluate: AbortError: net::ERR_FAILED\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:5:51)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (<anonymous>:5:51)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at lowest (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:197:18)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:242:22"
+   ]
+  },
+  {
+   "test": "look.spec.ts > without JavaScript > everything can be read, and it says what is missing",
+   "status": "failed",
+   "ms": 5159,
+   "errors": [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('.off')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.off') with timeout 5000ms\n  - waiting for locator('.off')\n\n\n  147 |   test('everything can be read, and it says what is missing', async ({ page }) => {\n  148 |     await page.goto('./');\n> 149 |     await expect(page.locator('.off')).toBeVisible();\n      |                                        ^\n  150 |     await expect(page.locator('h1')).toBeVisible();\n  151 |     await expect(page.locator('.t')).toContainText('Lahore Chess Circle');\n  152 |     await expect(page.locator('.btn').first()).toBeHidden();\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/look.spec.ts:149:40"
+   ]
+  },
+  {
+   "test": "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back",
+   "status": "failed",
+   "ms": 754,
+   "errors": [
+    "Error: page.evaluate: TypeError: Module http://localhost:4180/stack-to-sheet/engine/forms.js returned HTTP 404\n    at async Promise.all (index 0)\n    at async eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:9:10)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at async eval (<anonymous>:9:10)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/picture.spec.ts:25:26"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > the six samples: one question, one press, and the download has the answer",
+   "status": "timedOut",
+   "ms": 30144,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n  41 |   await expect(button(page, 'Download Excel')).toHaveCount(0);\n  42 |   const before = await page.locator('.t').boundingBox();\n> 43 |   await button(page, /Shown on the form/).click();\n     |                                           ^\n  44 |   await expect(status(page)).toHaveText(['6 sample forms', '6 rows ready', 'no question left']);\n  45 |   await expect(button(page, 'Download Excel')).toBeFocused();\n  46 |   expect(await page.locator('.t').boundingBox()).toEqual(before);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:43:43"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > a stack of my own: what is read, what is asked, what is said, and nothing leaves the browser",
+   "status": "failed",
+   "ms": 521,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  76 |   const asked: string[] = [];\n  77 |   page.on('request', (request) => asked.push(`${request.method()} ${request.url()}`));\n> 78 |   await add(page, [\n     |   ^\n  79 |     pdf('ana.pdf', await order('Ana', '03/04/2026', '1.234')),\n  80 |     pdf('ben.pdf', await order('Ben', '24/03/2026', '422,96')),\n  81 |     pdf('cy.pdf', await order('Cy', '25/03/2026', '1.050,00', { total: '1.500,00' })),\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:78:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > PDF.js comes with the first file and not before",
+   "status": "failed",
+   "ms": 1106,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:130:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > the picture of a question shows the place on the form, for a sample too",
+   "status": "timedOut",
+   "ms": 30148,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Look at the form' })\n\n\n  134 |\n  135 | test('the picture of a question shows the place on the form, for a sample too', async ({ page }) => {\n> 136 |   await button(page, 'Look at the form').click();\n      |                                          ^\n  137 |   const look = page.getByRole('region', { name: 'Page 1 of grant-04.pdf' });\n  138 |   await expect(look.locator('canvas')).toBeVisible();\n  139 |   // The marked field is wider than the window: it is shown from its start, and in the middle of the height.\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:136:42"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > typed, left for later, and the same answer for all",
+   "status": "failed",
+   "ms": 493,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  151 | test('typed, left for later, and the same answer for all', async ({ page }) => {\n  152 |   const wrong = { total: '9' };\n> 153 |   await add(page, [\n      |   ^\n  154 |     pdf('1.pdf', await order('Ana', '24/03/2026', '1', wrong)),\n  155 |     pdf('2.pdf', await order('Ben', '25/03/2026', '2', wrong)),\n  156 |     pdf('3.pdf', await order('Cy', '26/03/2026', '3', wrong)),\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:153:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > without **/pdf.worker.min.mjs the page says that it is not the file",
+   "status": "failed",
+   "ms": 532,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:189:5"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > without **/_astro/pdf.*.js the page says that it is not the file",
+   "status": "failed",
+   "ms": 459,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:189:5"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > one file with several pages: six forms or one, and one press changes it",
+   "status": "failed",
+   "ms": 542,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  204 |   const joined = pdf('all.pdf', await all.save());\n  205 |   const dora = pdf('dora.pdf', await makeForm({ name: 'Dora' }));\n> 206 |   await add(page, [joined, dora]);\n      |   ^\n  207 |   await expect(question(page)).toHaveText('How many forms are in all.pdf?');\n  208 |   await expect(page.locator('.why')).toHaveText(\n  209 |     'The same fields come again on every page. It looks like 3 forms, one on each page.',\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:206:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > two kinds of forms: two tables on the page, two sheets in one Excel file",
+   "status": "failed",
+   "ms": 487,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  232 |\n  233 | test('two kinds of forms: two tables on the page, two sheets in one Excel file', async ({ page }) => {\n> 234 |   await add(page, [\n      |   ^\n  235 |     pdf('a.pdf', await makeForm({ name: 'Ana', total: '1' })),\n  236 |     pdf('b.pdf', await makeForm({ street: 'Mill Lane' })),\n  237 |     pdf('c.pdf', await makeForm({ name: 'Cy', total: '2' })),\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:234:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > a form with nothing on it, two tables, and one file that has to go again",
+   "status": "failed",
+   "ms": 522,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  248 | test('a form with nothing on it, two tables, and one file that has to go again', async ({ page }) => {\n  249 |   const two = [await order('Ana', '03/04/2026', '1'), await order('Ben', '24/03/2026', '2', { name: 'Bea' })];\n> 250 |   await add(page, [\n      |   ^\n  251 |     ...two.map((bytes, i) => pdf(`${i}.pdf`, bytes)),\n  252 |     pdf('mill.pdf', await makeForm({ street: 'Mill Lane' })),\n  253 |     pdf('blank.pdf', await makeForm({ street: '' })),\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:250:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > the opening: rows at once on a phone, one by one when somebody asks, and over when it has run",
+   "status": "failed",
+   "ms": 5578,
+   "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('.play')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('.play') with timeout 5000ms\n  - waiting for locator('.play')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  293 |   await expect(page.locator('.play .t tbody tr')).toHaveCount(6);\n  294 |   expect(await moving()).toBe(0);\n> 295 |   await expect(page.locator('.play')).toHaveCount(0);\n      |                                       ^\n  296 |   await page.waitForFunction(() => window.started);\n  297 |   await button(page, 'Watch the six sample forms go in').click();\n  298 |   await expect.poll(moving).toBeGreaterThan(0);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:295:39"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > a long stack: it says how far it is, stops, goes on, and shows the row of a question",
+   "status": "failed",
+   "ms": 487,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  310 |     }).observe(document.body, { subtree: true, childList: true, characterData: true });\n  311 |   });\n> 312 |   await add(page, files);\n      |   ^\n  313 |   const note = page.locator('.found li').first();\n  314 |   await expect(note).toHaveText(/^Stopped\\. \\d+ files? of 120 (is|are) read\\.$/);\n  315 |   const read = Number(/\\d+/.exec((await note.textContent())!)![0]);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:312:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > files that come while others are read are read after them",
+   "status": "failed",
+   "ms": 441,
+   "errors": [
+    "Error: page.evaluate: ReferenceError: DataTransfer is not defined\n    at drop (eval at evaluate (<eval-remote>:377:30), <anonymous>:4:28)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:12:5)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at drop (<anonymous>:4:28)\n    at eval (<anonymous>:12:5)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:338:14"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > a hundred scans are one line, and every name can be seen",
+   "status": "failed",
+   "ms": 409,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  352 |\n  353 | test('a hundred scans are one line, and every name can be seen', async ({ page }) => {\n> 354 |   await add(\n      |   ^\n  355 |     page,\n  356 |     Array.from({ length: 100 }, (_, i) => pdf(`scan-${i + 1}.pdf`, Buffer.from('nothing'))),\n  357 |   );\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:354:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > files that are in the table already are not counted twice",
+   "status": "failed",
+   "ms": 411,
+   "errors": [
+    "Error: page.evaluate: ReferenceError: DataTransfer is not defined\n    at drop (eval at evaluate (<eval-remote>:377:30), <anonymous>:7:28)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:18:5)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at drop (<anonymous>:7:28)\n    at eval (<anonymous>:18:5)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:367:14"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > only files that do not work: it says why, and shows another way",
+   "status": "failed",
+   "ms": 418,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n\n  383 |\n  384 | test('only files that do not work: it says why, and shows another way', async ({ page }) => {\n> 385 |   await add(page, [\n      |   ^\n  386 |     pdf('scan.pdf', Buffer.from('nothing')),\n  387 |     pdf('locked.pdf', readFileSync('tests/samples/locked.pdf')),\n  388 |   ]);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:385:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > answers that are not downloaded are not lost by accident",
+   "status": "failed",
+   "ms": 491,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('#file')\n    - locator resolved to <input multiple id=\"file\" class=\"vh\" type=\"file\" accept=\"application/pdf,.pdf\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:404:3"
+   ]
+  },
+  {
+   "test": "tool.spec.ts > an answer that is pressed before the script is there is not lost",
+   "status": "timedOut",
+   "ms": 30153,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Shown on the form/ })\n\n\n  418 |   await page.route('**/_astro/*.js', async (route) => (await wait, route.continue()));\n  419 |   await page.goto('./', { waitUntil: 'commit' });\n> 420 |   await button(page, /Shown on the form/).click();\n      |                                           ^\n  421 |   await expect(status(page).last()).toHaveText('1 question');\n  422 |   go();\n  423 |   await expect(status(page).last()).toHaveText('no question left');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/stack-to-sheet/tests/browser/tool.spec.ts:420:43"
+   ]
+  }
+ ]
+}

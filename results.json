@@ -120,16 +120,9 @@
     "a switch for Chromium, which Obscura can't know (letters twice as large)": [
      "large-letters.spec.js > letters twice as big fit a phone"
     ],
-    "other": [
+    "a PDF in the size the page asks for: refused, with a clear message": [
      "page.spec.js > the saved PDF reads back in the same order",
-     "page.spec.js > the preview has as many pages as the PDF",
-     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
-     "page.spec.js > when the script does not come, the sample is there after three seconds",
-     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
-     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
-     "page.spec.js > the line never runs through a word",
-     "page.spec.js > the line is drawn again when the letters have arrived",
-     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
+     "page.spec.js > the preview has as many pages as the PDF"
     ],
     "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
      "page.spec.js > the sample in the page is what the tool says about it today",
@@ -154,6 +147,15 @@
      "page.spec.js > a file can be dropped anywhere, and dragged text is left alone",
      "page.spec.js > nothing is sent anywhere",
      "page.spec.js > no accessibility problems, and it fits every width"
+    ],
+    "other": [
+     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
+     "page.spec.js > when the script does not come, the sample is there after three seconds",
+     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
+     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
+     "page.spec.js > the line never runs through a word",
+     "page.spec.js > the line is drawn again when the letters have arrived",
+     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
     ],
     "the layout is different": [
      "page.spec.js > beside a long resume the whole left column can be read"
@@ -280,13 +282,11 @@
     }
    },
    "causes": {
-    "other": [
-     "layout.spec.ts > with the letters of the browser at 200 % on a phone, nothing sticks out and no word falls into pieces",
-     "smoke.spec.ts > the old project address still works",
-     "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
-     "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
-     "smoke.spec.ts > a link to a demo opens it with nothing over its first line, and one \"back\" returns to the same place",
-     "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
+    "a switch for Chromium, which Obscura can't know (letters twice as large)": [
+     "layout.spec.ts > with the letters of the browser at 200 % on a phone, nothing sticks out and no word falls into pieces"
+    ],
+    "`<meta http-equiv=\"refresh\">` sends nobody on": [
+     "smoke.spec.ts > the old project address still works"
     ],
     "the layout is different": [
      "smoke.spec.ts > an article on a wide screen has a card beside it that stays in view and never covers the text",
@@ -300,6 +300,14 @@
      "smoke.spec.ts > /writing/six-people-one-slot/ at 1440 px: \"Write to me\" in the header reaches the contact block",
      "smoke.spec.ts > /writing/six-people-one-slot/ at 390 px: \"Write to me\" in the header reaches the contact block",
      "smoke.spec.ts > /writing/six-people-one-slot/ at 320 px: \"Write to me\" in the header reaches the contact block"
+    ],
+    "other": [
+     "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
+     "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
+     "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
+    ],
+    "\"back\" starts at the top of the page again": [
+     "smoke.spec.ts > a link to a demo opens it with nothing over its first line, and one \"back\" returns to the same place"
     ]
    }
   },
@@ -844,6 +852,16 @@
    ],
    "Tab from a field that has the focus": "BUTTON",
    "animationend": "in",
+   "what a slow animation shows before it starts": "0",
+   "a page that sends you on (meta refresh)": true,
+   "a link to a place further down, after a click": 3,
+   "an address with a place further down": 3,
+   "scrolled down, gone to another page, and back": [
+    3,
+    3
+   ],
+   "a PDF in the size the page asks for": "%PDF",
+   "a PDF in A4": "%PDF",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -877,6 +895,16 @@
    ],
    "Tab from a field that has the focus": "BUTTON",
    "animationend": "in",
+   "what a slow animation shows before it starts": "0",
+   "a page that sends you on (meta refresh)": true,
+   "a link to a place further down, after a click": 3,
+   "an address with a place further down": 3,
+   "scrolled down, gone to another page, and back": [
+    3,
+    3
+   ],
+   "a PDF in the size the page asks for": "%PDF",
+   "a PDF in A4": "%PDF",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -909,6 +937,16 @@
    ],
    "Tab from a field that has the focus": "INPUT",
    "animationend": "never",
+   "what a slow animation shows before it starts": "0",
+   "a page that sends you on (meta refresh)": false,
+   "a link to a place further down, after a click": 0,
+   "an address with a place further down": 0,
+   "scrolled down, gone to another page, and back": [
+    3,
+    0
+   ],
+   "a PDF in the size the page asks for": "Error: page.pdf: Protocol error (Page.printToPDF): Page.printToPDF does not yet support CSS @page sizing (preferCSSPageSize=true)",
+   "a PDF in A4": "%PDF",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [

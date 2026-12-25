@@ -1,0 +1,219 @@
+{
+ "project": "stack-to-sheet-without-one-rule",
+ "column": "chromium",
+ "round": 4,
+ "passed": 39,
+ "skipped": 0,
+ "of": 40,
+ "seconds": 47,
+ "mb": {
+  "median": 237,
+  "highest": 434
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 511
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 300
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 280
+  },
+  {
+   "test": "look.spec.ts > 280 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 1126
+  },
+  {
+   "test": "look.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 847
+  },
+  {
+   "test": "look.spec.ts > 360 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 812
+  },
+  {
+   "test": "look.spec.ts > 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 815
+  },
+  {
+   "test": "look.spec.ts > 600 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 923
+  },
+  {
+   "test": "look.spec.ts > 768 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 876
+  },
+  {
+   "test": "look.spec.ts > 1024 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 855
+  },
+  {
+   "test": "look.spec.ts > 1100 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 870
+  },
+  {
+   "test": "look.spec.ts > 1280 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 927
+  },
+  {
+   "test": "look.spec.ts > 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 896
+  },
+  {
+   "test": "look.spec.ts > 1920 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 948
+  },
+  {
+   "test": "look.spec.ts > the first screen shows the question and its row, the headline, and the button",
+   "status": "passed",
+   "ms": 339
+  },
+  {
+   "test": "look.spec.ts > on a phone the name stays in view while the table moves under it",
+   "status": "passed",
+   "ms": 742
+  },
+  {
+   "test": "look.spec.ts > somebody who wants no motion has the whole table at once",
+   "status": "passed",
+   "ms": 257
+  },
+  {
+   "test": "look.spec.ts > the whole way with the keyboard, and it is seen where I am",
+   "status": "passed",
+   "ms": 322
+  },
+  {
+   "test": "look.spec.ts > no faults that a program can find",
+   "status": "passed",
+   "ms": 2296
+  },
+  {
+   "test": "look.spec.ts > all text can be read on what is really behind it",
+   "status": "passed",
+   "ms": 5833
+  },
+  {
+   "test": "look.spec.ts > without JavaScript > everything can be read, and it says what is missing",
+   "status": "failed",
+   "ms": 5144,
+   "errors": [
+    "Error: expect(locator).toBeHidden() failed\n\nLocator:  locator('.btn').first()\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeHidden\" locator('.btn').first() with timeout 5000ms\n  - waiting for locator('.btn').first()\n    14 × locator resolved to <label class=\"btn\">…</label>\n       - unexpected value \"visible\"\n\n\n  150 |     await expect(page.locator('h1')).toBeVisible();\n  151 |     await expect(page.locator('.t')).toContainText('Lahore Chess Circle');\n> 152 |     await expect(page.locator('.btn').first()).toBeHidden();\n      |                                                ^\n  153 |     await expect(page.locator('#askq')).toBeVisible();\n  154 |     await expect(page.locator('.pick')).toBeHidden();\n  155 |     await expect(page.getByRole('link', { name: 'Send me your form' })).toBeVisible();\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/"
+   ]
+  },
+  {
+   "test": "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back",
+   "status": "passed",
+   "ms": 2252
+  },
+  {
+   "test": "tool.spec.ts > the six samples: one question, one press, and the download has the answer",
+   "status": "passed",
+   "ms": 508
+  },
+  {
+   "test": "tool.spec.ts > a stack of my own: what is read, what is asked, what is said, and nothing leaves the browser",
+   "status": "passed",
+   "ms": 754
+  },
+  {
+   "test": "tool.spec.ts > PDF.js comes with the first file and not before",
+   "status": "passed",
+   "ms": 1011
+  },
+  {
+   "test": "tool.spec.ts > the picture of a question shows the place on the form, for a sample too",
+   "status": "passed",
+   "ms": 561
+  },
+  {
+   "test": "tool.spec.ts > typed, left for later, and the same answer for all",
+   "status": "passed",
+   "ms": 832
+  },
+  {
+   "test": "tool.spec.ts > without **/pdf.worker.min.mjs the page says that it is not the file",
+   "status": "passed",
+   "ms": 315
+  },
+  {
+   "test": "tool.spec.ts > without **/_astro/pdf.*.js the page says that it is not the file",
+   "status": "passed",
+   "ms": 275
+  },
+  {
+   "test": "tool.spec.ts > one file with several pages: six forms or one, and one press changes it",
+   "status": "passed",
+   "ms": 682
+  },
+  {
+   "test": "tool.spec.ts > two kinds of forms: two tables on the page, two sheets in one Excel file",
+   "status": "passed",
+   "ms": 575
+  },
+  {
+   "test": "tool.spec.ts > a form with nothing on it, two tables, and one file that has to go again",
+   "status": "passed",
+   "ms": 634
+  },
+  {
+   "test": "tool.spec.ts > the opening: rows at once on a phone, one by one when somebody asks, and over when it has run",
+   "status": "passed",
+   "ms": 4908
+  },
+  {
+   "test": "tool.spec.ts > a long stack: it says how far it is, stops, goes on, and shows the row of a question",
+   "status": "passed",
+   "ms": 1599
+  },
+  {
+   "test": "tool.spec.ts > files that come while others are read are read after them",
+   "status": "passed",
+   "ms": 472
+  },
+  {
+   "test": "tool.spec.ts > a hundred scans are one line, and every name can be seen",
+   "status": "passed",
+   "ms": 584
+  },
+  {
+   "test": "tool.spec.ts > files that are in the table already are not counted twice",
+   "status": "passed",
+   "ms": 466
+  },
+  {
+   "test": "tool.spec.ts > only files that do not work: it says why, and shows another way",
+   "status": "passed",
+   "ms": 426
+  },
+  {
+   "test": "tool.spec.ts > answers that are not downloaded are not lost by accident",
+   "status": "passed",
+   "ms": 533
+  },
+  {
+   "test": "tool.spec.ts > an answer that is pressed before the script is there is not lost",
+   "status": "passed",
+   "ms": 352
+  }
+ ]
+}

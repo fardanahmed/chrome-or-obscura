@@ -1,0 +1,246 @@
+{
+ "project": "review-desk",
+ "column": "chromium-cdp",
+ "round": 5,
+ "passed": 46,
+ "skipped": 0,
+ "of": 46,
+ "seconds": 41,
+ "mb": {
+  "median": 247,
+  "highest": 418
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "desk.spec.ts > the first answer opens the desk, and \"back\" leads where the visitor came from",
+   "status": "passed",
+   "ms": 866
+  },
+  {
+   "test": "desk.spec.ts > \"Can't read it\" on the first screen is an answer too",
+   "status": "passed",
+   "ms": 395
+  },
+  {
+   "test": "desk.spec.ts > a press before the script is there is not lost",
+   "status": "passed",
+   "ms": 430
+  },
+  {
+   "test": "desk.spec.ts > accept, correct, can't read, spot check, and what is downloaded",
+   "status": "passed",
+   "ms": 751
+  },
+  {
+   "test": "desk.spec.ts > an answer can be changed, and both stay in the record",
+   "status": "passed",
+   "ms": 615
+  },
+  {
+   "test": "desk.spec.ts > two people: not done after one, not done by the same person, done when they agree",
+   "status": "passed",
+   "ms": 861
+  },
+  {
+   "test": "desk.spec.ts > the limit, the spot checks and the kind of a field decide who is asked",
+   "status": "passed",
+   "ms": 631
+  },
+  {
+   "test": "desk.spec.ts > a kind of field can have a limit of its own",
+   "status": "passed",
+   "ms": 496
+  },
+  {
+   "test": "desk.spec.ts > what was not found is asked for, also when the reader says nothing about it",
+   "status": "passed",
+   "ms": 863
+  },
+  {
+   "test": "desk.spec.ts > another form starts from the beginning",
+   "status": "passed",
+   "ms": 378
+  },
+  {
+   "test": "desk.spec.ts > choosing a field shows its place, on the page and in the list",
+   "status": "passed",
+   "ms": 480
+  },
+  {
+   "test": "desk.spec.ts > with the keyboard only, from the first screen to the end",
+   "status": "passed",
+   "ms": 473
+  },
+  {
+   "test": "desk.spec.ts > no answer looks preferred, on the first screen and in the desk",
+   "status": "passed",
+   "ms": 1384
+  },
+  {
+   "test": "desk.spec.ts > light for everyone, also when the computer is set to dark",
+   "status": "passed",
+   "ms": 1152
+  },
+  {
+   "test": "desk.spec.ts > the first screen: the marked field, the question and the answers, without scrolling",
+   "status": "passed",
+   "ms": 1041
+  },
+  {
+   "test": "desk.spec.ts > the typeface is one file from our own address, and the header is one row on a phone",
+   "status": "passed",
+   "ms": 766
+  },
+  {
+   "test": "desk.spec.ts > on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up",
+   "status": "passed",
+   "ms": 854
+  },
+  {
+   "test": "desk.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 628
+  },
+  {
+   "test": "desk.spec.ts > no fault that axe can find",
+   "status": "passed",
+   "ms": 3475
+  },
+  {
+   "test": "desk.spec.ts > without JavaScript > the pages say what they are",
+   "status": "passed",
+   "ms": 381
+  },
+  {
+   "test": "files.spec.ts > a wrong file gets a plain sentence, and the page goes on working",
+   "status": "passed",
+   "ms": 604
+  },
+  {
+   "test": "files.spec.ts > nothing leaves the browser, and the browser would not let it",
+   "status": "passed",
+   "ms": 366
+  },
+  {
+   "test": "files.spec.ts > Tesseract gives places in pixels: they are shown when the picture comes, and the answers stay",
+   "status": "passed",
+   "ms": 656
+  },
+  {
+   "test": "files.spec.ts > a PDF is drawn in the browser, and each page shows its own fields",
+   "status": "passed",
+   "ms": 1490
+  },
+  {
+   "test": "files.spec.ts > answers that are not downloaded are not lost by accident",
+   "status": "passed",
+   "ms": 769
+  },
+  {
+   "test": "files.spec.ts > a page that was there first stays for the result, and goes when another result comes",
+   "status": "passed",
+   "ms": 277
+  },
+  {
+   "test": "files.spec.ts > a page turned or cut in another way than the one the reader saw is pointed out",
+   "status": "passed",
+   "ms": 442
+  },
+  {
+   "test": "files.spec.ts > two results at once: the last one is opened, and it says so",
+   "status": "passed",
+   "ms": 291
+  },
+  {
+   "test": "files.spec.ts > files can be dropped",
+   "status": "passed",
+   "ms": 268
+  },
+  {
+   "test": "files.spec.ts > a long result shows the first fields, and more when asked",
+   "status": "passed",
+   "ms": 359
+  },
+  {
+   "test": "files.spec.ts > with 10,000 words the box still answers at once",
+   "status": "passed",
+   "ms": 483
+  },
+  {
+   "test": "files.spec.ts > the official samples open",
+   "status": "passed",
+   "ms": 638
+  },
+  {
+   "test": "files.spec.ts > the threshold page counts what is pasted, and says which lines it did not understand",
+   "status": "passed",
+   "ms": 376
+  },
+  {
+   "test": "files.spec.ts > the threshold page works out each kind for itself, when there is enough of it",
+   "status": "passed",
+   "ms": 387
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 1046
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 728
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "passed",
+   "ms": 848
+  },
+  {
+   "test": "look.spec.ts > the mark is on the date, and the glass lies on the paper but on no writing, from 320 to 1920 px",
+   "status": "passed",
+   "ms": 3217
+  },
+  {
+   "test": "look.spec.ts > under the mouse the handwriting grows where it stands",
+   "status": "passed",
+   "ms": 754
+  },
+  {
+   "test": "look.spec.ts > all text can be read on what is really behind it",
+   "status": "passed",
+   "ms": 4265
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /",
+   "status": "passed",
+   "ms": 367
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /viewer/",
+   "status": "passed",
+   "ms": 326
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /threshold/",
+   "status": "passed",
+   "ms": 254
+  },
+  {
+   "test": "online.spec.ts > who made it, and the code: on the first page only",
+   "status": "passed",
+   "ms": 491
+  },
+  {
+   "test": "online.spec.ts > the sitemap leads to every page and to nothing else",
+   "status": "passed",
+   "ms": 13
+  },
+  {
+   "test": "online.spec.ts > a missing page is not for search engines",
+   "status": "passed",
+   "ms": 143
+  }
+ ]
+}

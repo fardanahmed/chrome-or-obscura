@@ -1,0 +1,512 @@
+{
+ "project": "portfolio",
+ "column": "obscura",
+ "round": 5,
+ "passed": 72,
+ "skipped": 0,
+ "of": 89,
+ "seconds": 99,
+ "mb": {
+  "median": 73,
+  "highest": 117
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "a11y.spec.ts > axe: / has no serious or critical violations",
+   "status": "passed",
+   "ms": 827
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 679
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/clinical-lab-portal/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 379
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/client-reporting-engine/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 351
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/spent-once/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 373
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/stack-to-sheet/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 355
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/four-eyes/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 389
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/one-column/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 371
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/nexushq/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 378
+  },
+  {
+   "test": "a11y.spec.ts > axe: /projects/review-desk/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 357
+  },
+  {
+   "test": "a11y.spec.ts > axe: /about/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 386
+  },
+  {
+   "test": "a11y.spec.ts > axe: /writing/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 324
+  },
+  {
+   "test": "a11y.spec.ts > axe: /paper-forms-to-data/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 502
+  },
+  {
+   "test": "a11y.spec.ts > axe: /writing/old-settings-come-back/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 430
+  },
+  {
+   "test": "a11y.spec.ts > axe: /writing/six-people-one-slot/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 449
+  },
+  {
+   "test": "a11y.spec.ts > axe: /writing/tests-passed-page-empty/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 469
+  },
+  {
+   "test": "a11y.spec.ts > axe: /writing/when-the-answer-never-arrives/ has no serious or critical violations",
+   "status": "passed",
+   "ms": 485
+  },
+  {
+   "test": "layout.spec.ts > / fits every width",
+   "status": "passed",
+   "ms": 276
+  },
+  {
+   "test": "layout.spec.ts > /projects/ fits every width",
+   "status": "passed",
+   "ms": 277
+  },
+  {
+   "test": "layout.spec.ts > /projects/clinical-lab-portal/ fits every width",
+   "status": "passed",
+   "ms": 144
+  },
+  {
+   "test": "layout.spec.ts > /projects/four-eyes/ fits every width",
+   "status": "passed",
+   "ms": 158
+  },
+  {
+   "test": "layout.spec.ts > /projects/one-column/ fits every width",
+   "status": "passed",
+   "ms": 210
+  },
+  {
+   "test": "layout.spec.ts > /projects/stack-to-sheet/ fits every width",
+   "status": "passed",
+   "ms": 268
+  },
+  {
+   "test": "layout.spec.ts > /projects/spent-once/ fits every width",
+   "status": "passed",
+   "ms": 258
+  },
+  {
+   "test": "layout.spec.ts > /projects/nexushq/ fits every width",
+   "status": "passed",
+   "ms": 269
+  },
+  {
+   "test": "layout.spec.ts > /projects/review-desk/ fits every width",
+   "status": "passed",
+   "ms": 245
+  },
+  {
+   "test": "layout.spec.ts > /projects/client-reporting-engine/ fits every width",
+   "status": "passed",
+   "ms": 244
+  },
+  {
+   "test": "layout.spec.ts > /about/ fits every width",
+   "status": "passed",
+   "ms": 271
+  },
+  {
+   "test": "layout.spec.ts > /writing/ fits every width",
+   "status": "passed",
+   "ms": 223
+  },
+  {
+   "test": "layout.spec.ts > /paper-forms-to-data/ fits every width",
+   "status": "passed",
+   "ms": 388
+  },
+  {
+   "test": "layout.spec.ts > /writing/old-settings-come-back/ fits every width",
+   "status": "passed",
+   "ms": 419
+  },
+  {
+   "test": "layout.spec.ts > /writing/six-people-one-slot/ fits every width",
+   "status": "passed",
+   "ms": 318
+  },
+  {
+   "test": "layout.spec.ts > /writing/tests-passed-page-empty/ fits every width",
+   "status": "passed",
+   "ms": 315
+  },
+  {
+   "test": "layout.spec.ts > /writing/when-the-answer-never-arrives/ fits every width",
+   "status": "passed",
+   "ms": 273
+  },
+  {
+   "test": "layout.spec.ts > with the letters of the browser at 200 % on a phone, nothing sticks out and no word falls into pieces",
+   "status": "failed",
+   "ms": 140,
+   "errors": [
+    "Error: / at 390 px\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Object {\n-   \"letters\": 32,\n+   \"letters\": 16,\n    \"pieces\": Array [],\n    \"wide\": 0,\n  }\n\n  48 |         return { letters: parseFloat(getComputedStyle(document.documentElement).fontSize), wide: document.documentElement.scrollWidth - innerWidth, pieces };\n  49 |       });\n> 50 |       expect(found, `${path} at ${width} px`).toEqual({ letters: 32, wide: 0, pieces: [] });\n     |                                               ^\n  51 |     }\n  52 |     await page.close();\n  53 |   }\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/layout.spec.ts:50:47"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > / renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 116
+  },
+  {
+   "test": "smoke.spec.ts > /projects/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 63
+  },
+  {
+   "test": "smoke.spec.ts > /projects/clinical-lab-portal/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 62
+  },
+  {
+   "test": "smoke.spec.ts > /projects/client-reporting-engine/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 48
+  },
+  {
+   "test": "smoke.spec.ts > /projects/spent-once/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 52
+  },
+  {
+   "test": "smoke.spec.ts > /projects/four-eyes/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 47
+  },
+  {
+   "test": "smoke.spec.ts > /projects/nexushq/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 50
+  },
+  {
+   "test": "smoke.spec.ts > /projects/review-desk/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 50
+  },
+  {
+   "test": "smoke.spec.ts > /projects/one-column/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 58
+  },
+  {
+   "test": "smoke.spec.ts > /projects/stack-to-sheet/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 51
+  },
+  {
+   "test": "smoke.spec.ts > /about/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 52
+  },
+  {
+   "test": "smoke.spec.ts > /writing/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 47
+  },
+  {
+   "test": "smoke.spec.ts > /paper-forms-to-data/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 55
+  },
+  {
+   "test": "smoke.spec.ts > /writing/old-settings-come-back/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 50
+  },
+  {
+   "test": "smoke.spec.ts > /writing/six-people-one-slot/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 55
+  },
+  {
+   "test": "smoke.spec.ts > /writing/tests-passed-page-empty/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 47
+  },
+  {
+   "test": "smoke.spec.ts > /writing/when-the-answer-never-arrives/ renders its h1, its search tags and no console errors",
+   "status": "passed",
+   "ms": 47
+  },
+  {
+   "test": "smoke.spec.ts > header links reach every page",
+   "status": "passed",
+   "ms": 511
+  },
+  {
+   "test": "smoke.spec.ts > the leave form follows the rules of the real service",
+   "status": "passed",
+   "ms": 2
+  },
+  {
+   "test": "smoke.spec.ts > a date with two readings is kept as the person says",
+   "status": "passed",
+   "ms": 242
+  },
+  {
+   "test": "smoke.spec.ts > six bookings for one time leave one booked",
+   "status": "passed",
+   "ms": 140
+  },
+  {
+   "test": "smoke.spec.ts > two columns mix the words, one column does not",
+   "status": "passed",
+   "ms": 125
+  },
+  {
+   "test": "smoke.spec.ts > the next form in the stack says how a date is meant",
+   "status": "passed",
+   "ms": 235
+  },
+  {
+   "test": "smoke.spec.ts > a claim needs three people",
+   "status": "passed",
+   "ms": 983
+  },
+  {
+   "test": "smoke.spec.ts > the old project address still works",
+   "status": "failed",
+   "ms": 5033,
+   "errors": [
+    "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/projects\\/spent-once\\/$/\nReceived string:  \"http://127.0.0.1:4330/projects/time-off-service/\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 5000ms\n    14 × unexpected value \"http://127.0.0.1:4330/projects/time-off-service/\"\n\n\n  118 | test('the old project address still works', async ({ page }) => {\n  119 |   await page.goto('/projects/time-off-service/');\n> 120 |   await expect(page).toHaveURL(/\\/projects\\/spent-once\\/$/);\n      |                      ^\n  121 | });\n  122 |\n  123 | test('the resume and the live projects open from the home page', async ({ page, request }) => {\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:120:22"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > the resume and the live projects open from the home page",
+   "status": "passed",
+   "ms": 252
+  },
+  {
+   "test": "smoke.spec.ts > an article appears on its date and not before",
+   "status": "passed",
+   "ms": 146
+  },
+  {
+   "test": "smoke.spec.ts > the articles are listed, in the feed, and carry their own data and source links",
+   "status": "passed",
+   "ms": 200
+  },
+  {
+   "test": "smoke.spec.ts > a project page links to its article",
+   "status": "passed",
+   "ms": 138
+  },
+  {
+   "test": "smoke.spec.ts > a project page shows its links and its demo first, and uses the full width",
+   "status": "passed",
+   "ms": 663
+  },
+  {
+   "test": "smoke.spec.ts > the home page says where I work, in the words of the About page",
+   "status": "passed",
+   "ms": 76
+  },
+  {
+   "test": "smoke.spec.ts > a project page shows two facts, and the list of projects names what each is built with",
+   "status": "passed",
+   "ms": 347
+  },
+  {
+   "test": "smoke.spec.ts > the NexusHQ page gives a phone its own picture, and a picture opens",
+   "status": "passed",
+   "ms": 78
+  },
+  {
+   "test": "smoke.spec.ts > an article on a wide screen has a card beside it that stays in view and never covers the text",
+   "status": "failed",
+   "ms": 5174,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  getByRole('heading', { name: 'Quarter hours' })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Quarter hours' })\n    13 × locator resolved to <h2 id=\"quarter-hours\">Quarter hours</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  217 |   await expect(card.getByRole('link', { name: 'Resume (PDF)' })).toBeInViewport();\n  218 |   await card.getByRole('link', { name: 'Quarter hours' }).click();\n> 219 |   await expect(page.getByRole('heading', { name: 'Quarter hours' })).toBeInViewport();\n      |                                                                      ^\n  220 |   await expect(card.getByRole('link', { name: 'Email me' })).toBeInViewport({ ratio: 1 });\n  221 |   const [c, text] = await Promise.all([c"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > links that stand alone are tall enough to tap, and the footer has the menu",
+   "status": "passed",
+   "ms": 382
+  },
+  {
+   "test": "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
+   "status": "failed",
+   "ms": 5069,
+   "errors": [
+    "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 4\n+ Received  + 4\n\n  Array [\n-   \"0\",\n-   \"0\",\n-   \"0\",\n-   \"0\",\n+   \"1\",\n+   \"1\",\n+   \"1\",\n+   \"1\",\n  ]\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  250 |   const lit = (box: string) => page.locator(`${box} dl > div`).evaluateAll((all) => all.map((e) => getComputedStyle(e, '::before').opacity));\n  251 |   // The lines light up once by themselves when the page opens.\n> 252 |   await expect.poll(() => lit('.paper')).toEqual(['0', '0', '0', '0']);\n      |                                          ^\n  253 |   await page.locator('.paper dt').nth(1).hover();\n  254 |   for (const box of ['.app', '.paper']) await expect.poll(() => lit(box), box).toEqual(['0', '1', '0', '0']);\n  255 | });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:252:42"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > the buttons on the home page and on the page for clients do what they say, and go back",
+   "status": "passed",
+   "ms": 700
+  },
+  {
+   "test": "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
+   "status": "failed",
+   "ms": 337,
+   "errors": [
+    "Error: / at 1024 px\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  291 |       // What stands in the app stands on the paper too.\n  292 |       expect(await page.locator('.app dt:visible').allTextContents(), `${path} at ${width} px`).toEqual(await page.locator('.paper dt:visible').allTextContents());\n> 293 |       for (const h of hand) expect(h.right <= box.left + 2 || h.bottom <= box.top + 2, `${path} at ${width} px`).toBe(true);\n      |                                                                                                                  ^\n  294 |       // The words under the picture are free.\n  295 |       expect(await page.locator('.scene figcaption').evaluate((e) => e.getBoundingClientRect().top), `${path} at ${width} px`).toBeGreaterThanOrEqual(box.bottom);\n  296 |     }\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscur"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript",
+   "status": "failed",
+   "ms": 638,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1\nReceived: 2\n\n  306 |     for (const name of ['See my work', 'Resume (PDF)']) await expect(page.locator('.words').getByRole('link', { name }), `${size.width} px`).toBeInViewport({ ratio: 1 });\n  307 |     await expect(page.locator('.paper')).toBeInViewport();\n> 308 |     expect(await page.getByText('part-time', { exact: true }).evaluate((e) => e.getClientRects().length)).toBe(1);\n      |                                                                                                           ^\n  309 |   }\n  310 |   await page.setViewportSize({ width: 1440, height: 900 });\n  311 |   // The headline has two lines from a phone to a large screen.\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:308:107"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > / at 1440 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5219,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">About me</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > / at 390 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5260,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">About me</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > / at 320 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5212,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">About me</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /projects/nexushq/ at 1440 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5193,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /projects/nexushq/ at 390 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5200,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /projects/nexushq/ at 320 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5178,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /writing/six-people-one-slot/ at 1440 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5203,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /writing/six-people-one-slot/ at 390 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5218,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > /writing/six-people-one-slot/ at 320 px: \"Write to me\" in the header reaches the contact block",
+   "status": "failed",
+   "ms": 5216,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  locator('#contact')\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" with timeout 5000ms\n  - waiting for locator('#contact')\n    13 × locator resolved to <h2 id=\"contact\">Hiring? Write to me.</h2>\n       - unexpected value \"viewport ratio 0\"\n\n\n  345 |       await expect(write).toBeInViewport({ ratio: 1 });\n  346 |       await write.click();\n> 347 |       await expect(page.locator('#contact')).toBeInViewport();\n      |                                              ^\n  348 |       await expect(page.getByRole('link', { name: 'Read my resume (PDF)' })).toBeInViewport();\n  349 |     });\n  350 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:347:46"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > every article says how AI was used, as About does, and its code samples start at the left edge",
+   "status": "passed",
+   "ms": 279
+  },
+  {
+   "test": "smoke.spec.ts > the pictures wait until they are needed, a phone gets the phone picture, and the page stays light on a dark phone",
+   "status": "passed",
+   "ms": 199
+  },
+  {
+   "test": "smoke.spec.ts > the demos of the lab portal, the report and the leave form respond",
+   "status": "passed",
+   "ms": 609
+  },
+  {
+   "test": "smoke.spec.ts > the page for clients has its two tables, the price pages and a letter that is already begun",
+   "status": "passed",
+   "ms": 291
+  },
+  {
+   "test": "smoke.spec.ts > a link to a demo opens it with nothing over its first line, and one \"back\" returns to the same place",
+   "status": "failed",
+   "ms": 5332,
+   "errors": [
+    "Error: expect(received).toBeGreaterThan(expected)\n\nExpected: > 1915\nReceived:   0\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  439 |     await expect(page).toHaveURL(/\\/projects\\/spent-once\\/$/);\n  440 |     await page.goBack();\n> 441 |     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 40);\n      |                                                           ^\n  442 |     expect(await page.evaluate(() => scrollY)).toBeLessThan(before + 40);\n  443 |   }\n  444 | });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:441:59"
+   ]
+  },
+  {
+   "test": "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text",
+   "status": "failed",
+   "ms": 162,
+   "errors": [
+    "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 28\nReceived:   416.1199951171875\n\n  452 |   for (const row of await page.locator('.list.big > div').all()) {\n  453 |     const [title, text] = await Promise.all([row.locator('h2 a'), row.locator('p').first()].map((l) => l.evaluate((e) => e.getClientRects()[0].top)));\n> 454 |     expect(Math.abs(title - text)).toBeLessThan(28);\n      |                                    ^\n  455 |   }\n  456 |   await page.setViewportSize({ width: 390, height: 780 });\n  457 |   await page.goto('/projects/nexushq/');\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/portfolio/tests/smoke.spec.ts:454:36"
+   ]
+  }
+ ]
+}

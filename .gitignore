@@ -1,2 +1,3 @@
 work
-results
+results/*.log
+results/*.report.json

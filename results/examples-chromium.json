@@ -1,0 +1,43 @@
+{
+ "one file into an input": 1,
+ "two files into an input with multiple": 2,
+ "one file from the disk": 1,
+ "input.multiple": true,
+ "new DataTransfer(), for a drop": "object",
+ "a download from a blob": "a.txt",
+ "a download from the server": "a.txt",
+ "fetch of a data: address": "abc",
+ "JavaScript switched off": "No script",
+ "a style for pages without JavaScript": true,
+ "media rules that do not fit this browser": [],
+ "Tab goes from button to button": [
+  "A",
+  "BUTTON",
+  "INPUT",
+  "BUTTON"
+ ],
+ "Tab from a field that has the focus": "BUTTON",
+ "animationend": "in",
+ "what a slow animation shows before it starts": "0",
+ "a page that sends you on (meta refresh)": true,
+ "a link to a place further down, after a click": 3,
+ "an address with a place further down": 3,
+ "scrolled down, gone to another page, and back": [
+  3,
+  3
+ ],
+ "a PDF in the size the page asks for": "%PDF",
+ "a PDF in A4": "%PDF",
+ "a button that fades in, by its role": 1,
+ "a button by role, name in two parts": 1,
+ "a script held back with page.route": [
+  "not yet",
+  "came"
+ ],
+ "a module made up with route.fulfill": 7,
+ "a fetch answered with route.fulfill": "seven",
+ "which files the page loaded": [
+  "/a.css",
+  "/a.js"
+ ]
+}

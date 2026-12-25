@@ -1,0 +1,343 @@
+{
+ "project": "review-desk",
+ "column": "obscura",
+ "round": 1,
+ "passed": 15,
+ "skipped": 0,
+ "of": 46,
+ "seconds": 186,
+ "mb": {
+  "median": 74,
+  "highest": 314
+ },
+ "errors": [],
+ "tests": [
+  {
+   "test": "desk.spec.ts > the first answer opens the desk, and \"back\" leads where the visitor came from",
+   "status": "passed",
+   "ms": 651
+  },
+  {
+   "test": "desk.spec.ts > \"Can't read it\" on the first screen is an answer too",
+   "status": "passed",
+   "ms": 266
+  },
+  {
+   "test": "desk.spec.ts > a press before the script is there is not lost",
+   "status": "failed",
+   "ms": 5293,
+   "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('region', { name: 'Review desk' })\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('region', { name: 'Review desk' }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Review desk' })\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  46 |   await page.goto('./', { waitUntil: 'commit' });\n  47 |   await button(page, '3 April 2026').click();\n> 48 |   await expect(page.getByRole('region', { name: 'Review desk' })).toHaveCount(0);\n     |                                                                   ^\n  49 |   go();\n  50 |   await expect(record(page)).toHaveText([/Delivered on: corrected/]);\n  51 | });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:48:67"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > accept, correct, can't read, spot check, and what is downloaded",
+   "status": "timedOut",
+   "ms": 30100,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n\n  16 | }\n  17 | async function download(page: Page, name: string) {\n> 18 |   const [file] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);\n     |                                          ^\n  19 |   return readFileSync(await file.path(), 'utf8');\n  20 | }\n  21 |\n    at download (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:18:42)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:60:34"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > an answer can be changed, and both stay in the record",
+   "status": "passed",
+   "ms": 734
+  },
+  {
+   "test": "desk.spec.ts > two people: not done after one, not done by the same person, done when they agree",
+   "status": "timedOut",
+   "ms": 30109,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n\n  16 | }\n  17 | async function download(page: Page, name: string) {\n> 18 |   const [file] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);\n     |                                          ^\n  19 |   return readFileSync(await file.path(), 'utf8');\n  20 | }\n  21 |\n    at download (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:18:42)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:151:39"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > the limit, the spot checks and the kind of a field decide who is asked",
+   "status": "passed",
+   "ms": 714
+  },
+  {
+   "test": "desk.spec.ts > a kind of field can have a limit of its own",
+   "status": "timedOut",
+   "ms": 30102,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n\n  16 | }\n  17 | async function download(page: Page, name: string) {\n> 18 |   const [file] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);\n     |                                          ^\n  19 |   return readFileSync(await file.path(), 'utf8');\n  20 | }\n  21 |\n    at download (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:18:42)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:184:33"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > what was not found is asked for, also when the reader says nothing about it",
+   "status": "timedOut",
+   "ms": 30093,
+   "errors": [
+    "Test timeout of 30000ms exceeded.",
+    "Error: page.waitForEvent: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n\n  16 | }\n  17 | async function download(page: Page, name: string) {\n> 18 |   const [file] = await Promise.all([page.waitForEvent('download'), button(page, name).click()]);\n     |                                          ^\n  19 |   return readFileSync(await file.path(), 'utf8');\n  20 | }\n  21 |\n    at download (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:18:42)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:208:39"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > another form starts from the beginning",
+   "status": "passed",
+   "ms": 398
+  },
+  {
+   "test": "desk.spec.ts > choosing a field shows its place, on the page and in the list",
+   "status": "passed",
+   "ms": 506
+  },
+  {
+   "test": "desk.spec.ts > with the keyboard only, from the first screen to the end",
+   "status": "failed",
+   "ms": 223,
+   "errors": [
+    "Error: Tab never reached \"Can't read it\"\n\n  247 |       if ((await page.evaluate(() => document.activeElement?.textContent)) === name) return;\n  248 |     }\n> 249 |     throw new Error(`Tab never reached \"${name}\"`);\n      |           ^\n  250 |   };\n  251 |   await tabTo(\"Can't read it\");\n  252 |   await page.keyboard.press('Enter');\n    at tabTo (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:249:11)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:251:3"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > no answer looks preferred, on the first screen and in the desk",
+   "status": "failed",
+   "ms": 248,
+   "errors": [
+    "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"rgb(255, 255, 255),rgb(34, 48, 79),rgb(0, 0, 0),700,16px,,188 x 58\",\n-   \"rgb(255, 255, 255),rgb(34, 48, 79),rgb(0, 0, 0),700,16px,,188 x 58\",\n+   \"rgb(255, 255, 255),rgb(34, 48, 79),rgb(0, 0, 0),700,16px,,189 x 58\",\n+   \"rgb(255, 255, 255),rgb(34, 48, 79),rgb(0, 0, 0),700,16px,,189 x 58\",\n  ]\n\n  279 |     await expect(page.locator('.hero .answers button, .card .answers button')).toHaveCount(count);\n  280 |     const [first, ...others] = await looks();\n> 281 |     expect(others).toEqual(others.map(() => first));\n      |                    ^\n  282 |   };\n  283 |   for (const width of [320, 390, 768, 1024, 1440]) {\n  284 |     await page.setViewportSize({ width, height: 800 });\n    at same (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > light for everyone, also when the computer is set to dark",
+   "status": "failed",
+   "ms": 993,
+   "errors": [
+    "Error: page.evaluate: AbortError: net::ERR_FAILED\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:2:53)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (<anonymous>:2:53)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at dark (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:303:20)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:316:12"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > the first screen: the marked field, the question and the answers, without scrolling",
+   "status": "failed",
+   "ms": 5140,
+   "errors": [
+    "Error: 3 April 2026 at 1440\n\nexpect(locator).toBeInViewport() failed\n\nLocator:  getByRole('button', { name: '3 April 2026', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0\nTimeout:  5000ms\n\nCall log:\n  - 3 April 2026 at 1440 getByRole('button', { name: '3 April 2026', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '3 April 2026', exact: true })\n    13 × locator resolved to <button type=\"button\" data-answer=\"3 April 2026\">3 April 2026</button>\n       - unexpected value \"viewport ratio 0\"\n\n\n  331 |     await page.goto('./');\n  332 |     for (const name of ['3 April 2026', '4 March 2026', \"Can't read it\"])\n> 333 |       await expect(button(page, name), `${name} at ${width}`).toBeInViewport({ ratio: 1 });\n      |                                                               ^\n  334 |     await expect(page.locator('.mark'), `the marked field at "
+   ]
+  },
+  {
+   "test": "desk.spec.ts > the typeface is one file from our own address, and the header is one row on a phone",
+   "status": "failed",
+   "ms": 713,
+   "errors": [
+    "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []\n\n  342 |   await page.waitForLoadState('networkidle');\n  343 |   const asked = await page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => name));\n> 344 |   expect(asked.filter((url) => url.includes('.woff2'))).toHaveLength(1);\n      |                                                         ^\n  345 |   expect(asked.filter((url) => !url.startsWith(own))).toEqual([]);\n  346 |   expect(await page.evaluate(() => document.fonts.check('16px \"Atkinson Hyperlegible Next Variable\"'))).toBe(true);\n  347 |   const brand = (await page.getByRole('link', { name: 'Review Desk' }).boundingBox())!;\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:344:57"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up",
+   "status": "failed",
+   "ms": 5218,
+   "errors": [
+    "Error: expect(locator).toBeInViewport() failed\n\nLocator:  getByRole('button', { name: '4 March 2026', exact: true })\nExpected: in viewport\nReceived: viewport ratio 0.9575289575289575\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeInViewport\" getByRole('button', { name: '4 March 2026', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '4 March 2026', exact: true })\n    13 × locator resolved to <button type=\"button\" data-answer=\"4 March 2026\">4 March 2026</button>\n       - unexpected value \"viewport ratio 0.9575289575289575\"\n\n\n  358 |   await page.waitForFunction(() => window.ready);\n  359 |   for (const name of ['3 April 2026', '4 March 2026', \"Can't read it\"])\n> 360 |     await expect(button(page, name)).toBeInViewport({ ratio: 1 });\n      |                                      ^\n  361 |   await button(page, '3 April 2026').tap();\n  362 |   // From the last fiel"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 248,
+   "errors": [
+    "Error: first screen\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"BUTTON. Can't read it\",\n+ ]\n\n   at fits.ts:23\n\n  21 |         .map((e) => `${e.tagName}.${e.className} ${e.textContent?.slice(0, 30)}`);\n  22 |     });\n> 23 |     expect(faults, where).toEqual([]);\n     |                           ^\n  24 |     expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);\n  25 |   };\n  26 |   await page.goto('./');\n    at check (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:23:27)\n    at fits (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:28:3)"
+   ]
+  },
+  {
+   "test": "desk.spec.ts > no fault that axe can find",
+   "status": "passed",
+   "ms": 3728
+  },
+  {
+   "test": "desk.spec.ts > without JavaScript > the pages say what they are",
+   "status": "failed",
+   "ms": 5193,
+   "errors": [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('noscript p')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('noscript p') with timeout 5000ms\n  - waiting for locator('noscript p')\n\n\n  407 |     );\n  408 |     await page.goto('./viewer/');\n> 409 |     await expect(page.locator('noscript p')).toBeVisible();\n      |                                              ^\n  410 |     await page.goto('./threshold/');\n  411 |     await expect(page.getByRole('row', { name: '80 % 28 of 54 (52 %) 4 of 26 (15 %)' })).toBeVisible();\n  412 |   });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/desk.spec.ts:409:46"
+   ]
+  },
+  {
+   "test": "files.spec.ts > a wrong file gets a plain sentence, and the page goes on working",
+   "status": "failed",
+   "ms": 272,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:31:5"
+   ]
+  },
+  {
+   "test": "files.spec.ts > nothing leaves the browser, and the browser would not let it",
+   "status": "failed",
+   "ms": 259,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n\n  42 |   const asked: string[] = [];\n  43 |   page.on('request', (request) => asked.push(request.url()));\n> 44 |   await choose(page, [sample('tesseract.json'), 'public/forms/delivery-note.webp']);\n     |   ^\n  45 |   await expect(page.locator('.sheet img')).toBeVisible();\n  46 |   await page.getByRole('button', { name: \"Can't read it\" }).click();\n  47 |   expect(asked.filter((url) => !url.startsWith('blob:http://localhost:4180/'))).toEqual([]);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:44:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > Tesseract gives places in pixels: they are shown when the picture comes, and the answers stay",
+   "status": "failed",
+   "ms": 292,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:64:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > a PDF is drawn in the browser, and each page shows its own fields",
+   "status": "failed",
+   "ms": 468,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n\n  113 |     })),\n  114 |   };\n> 115 |   await choose(page, [{ name: 'two.pdf', mimeType: 'application/pdf', buffer: pdf }, text('two.json', result)]);\n      |   ^\n  116 |   await expect(page.getByRole('region', { name: 'Page 1 of 2' })).toBeVisible();\n  117 |   const shown = () =>\n  118 |     page\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:115:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > answers that are not downloaded are not lost by accident",
+   "status": "failed",
+   "ms": 317,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:142:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > a page that was there first stays for the result, and goes when another result comes",
+   "status": "failed",
+   "ms": 322,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:169:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > a page turned or cut in another way than the one the reader saw is pointed out",
+   "status": "failed",
+   "ms": 233,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n\n  183 |       text('one.json', { pages: [{ width, height }], fields: [{ name: 'A', value: '1', page: 1 }] }),\n  184 |     ]);\n> 185 |   await openAs(8.5, 11);\n      |   ^\n  186 |   await expect(page.locator('.sheet img')).toBeVisible();\n  187 |   await expect(problems(page)).toHaveCount(0);\n  188 |   await openAs(11, 8.5);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:185:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > two results at once: the last one is opened, and it says so",
+   "status": "failed",
+   "ms": 282,
+   "errors": [
+    "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n\n  195 |\n  196 | test('two results at once: the last one is opened, and it says so', async ({ page }) => {\n> 197 |   await choose(page, [text('a.json', { A: '1' }), text('b.json', { B: '2' })]);\n      |   ^\n  198 |   await expect(problems(page)).toHaveText('a.json was not opened: one result at a time.');\n  199 |   await expect(page.getByRole('heading', { level: 3 })).toHaveText('B');\n  200 | });\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:197:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > files can be dropped",
+   "status": "failed",
+   "ms": 276,
+   "errors": [
+    "Error: page.evaluateHandle: ReferenceError: DataTransfer is not defined\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:2:17)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at eval (<anonymous>:2:17)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:203:27"
+   ]
+  },
+  {
+   "test": "files.spec.ts > a long result shows the first fields, and more when asked",
+   "status": "failed",
+   "ms": 275,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:214:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > with 10,000 words the box still answers at once",
+   "status": "failed",
+   "ms": 328,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:221:3"
+   ]
+  },
+  {
+   "test": "files.spec.ts > the official samples open",
+   "status": "failed",
+   "ms": 224,
+   "errors": [
+    "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\nCall log:\n  - waiting for locator('input[type=file]')\n    - locator resolved to <input multiple type=\"file\" accept=\".json,.tsv,.pdf,application/json,application/pdf,image/*\"/>\n\n    at InjectedScript.setInputFiles (<eval-remote>:7921:16)\n    at eval (<anonymous>:1:39)\n    at UtilityScript.evaluate (<eval-remote>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:2:46)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/files.spec.ts:246:5"
+   ]
+  },
+  {
+   "test": "files.spec.ts > the threshold page counts what is pasted, and says which lines it did not understand",
+   "status": "passed",
+   "ms": 512
+  },
+  {
+   "test": "files.spec.ts > the threshold page works out each kind for itself, when there is enough of it",
+   "status": "passed",
+   "ms": 329
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 330,
+   "errors": [
+    "Error: first screen\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   \"BUTTON. Can't read it\",\n+ ]\n\n   at fits.ts:23\n\n  21 |         .map((e) => `${e.tagName}.${e.className} ${e.textContent?.slice(0, 30)}`);\n  22 |     });\n> 23 |     expect(faults, where).toEqual([]);\n     |                           ^\n  24 |     expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);\n  25 |   };\n  26 |   await page.goto('./');\n    at check (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:23:27)\n    at fits (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:28:3)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/letters.spec.ts:9:5"
+   ]
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 332,
+   "errors": [
+    "Error: first screen\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 4\n\n- Array []\n+ Array [\n+   \"BUTTON. 4 March 2026\",\n+   \"BUTTON. Can't read it\",\n+ ]\n\n   at fits.ts:23\n\n  21 |         .map((e) => `${e.tagName}.${e.className} ${e.textContent?.slice(0, 30)}`);\n  22 |     });\n> 23 |     expect(faults, where).toEqual([]);\n     |                           ^\n  24 |     expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);\n  25 |   };\n  26 |   await page.goto('./');\n    at check (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:23:27)\n    at fits (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/fits.ts:28:3)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/letters.spec.ts:9:5"
+   ]
+  },
+  {
+   "test": "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways",
+   "status": "failed",
+   "ms": 1037,
+   "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"32px\"\nReceived: \"16px\"\n\n   8 |   test(`letters at 200 %, ${width} px: nothing is cut off, nothing scrolls sideways`, async ({ page }) => {\n   9 |     await fits(page, width);\n> 10 |     expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('32px');\n     |                                                                                 ^\n  11 |     // Under the marked date lies the empty foot of the form. Its lowest writing ends at 0.74 of the height.\n  12 |     await page.goto('./');\n  13 |     const foot = await page.evaluate(() => {\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/letters.spec.ts:10:81"
+   ]
+  },
+  {
+   "test": "look.spec.ts > the mark is on the date, and the glass lies on the paper but on no writing, from 320 to 1920 px",
+   "status": "failed",
+   "ms": 292,
+   "errors": [
+    "Error: Goods is under the glass at 320 x 640\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 0\nReceived:    24.730799999999988\n\n  65 |         return hit;\n  66 |       }, line);\n> 67 |       if (shown) expect(Math.min(...over(glass, line)), `${name} is under the glass at ${at}`).toBeLessThanOrEqual(0);\n     |                                                                                                ^\n  68 |       else expect(line.y, `${name} is not shown at ${at}`).toBeGreaterThan(date.y);\n  69 |     }\n  70 |     const [across, down] = over(glass, paper);\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/look.spec.ts:67:96"
+   ]
+  },
+  {
+   "test": "look.spec.ts > under the mouse the handwriting grows where it stands",
+   "status": "failed",
+   "ms": 409,
+   "errors": [
+    "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 0.621047302854867\nReceived: 0.6217626831674874\n\nExpected precision:    3\nExpected difference: < 0.0005\nReceived difference:   0.0007153803126204172\n\n  151 |   await expect.poll(async () => (await seen()).width / before.width).toBeCloseTo(1.04, 3);\n  152 |   const after = await seen();\n> 153 |   expect(after.x).toBeCloseTo(before.x, 3);\n      |                   ^\n  154 |   expect(after.y).toBeCloseTo(before.y, 3);\n  155 | });\n  156 |\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/look.spec.ts:153:19"
+   ]
+  },
+  {
+   "test": "look.spec.ts > all text can be read on what is really behind it",
+   "status": "failed",
+   "ms": 2319,
+   "errors": [
+    "Error: page.evaluate: AbortError: net::ERR_FAILED\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (eval at evaluate (<eval-remote>:377:30), <anonymous>:5:51)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at _fetch (<obscura:bootstrap>:9198:17)\n    at async eval (<anonymous>:5:51)\n    at async <eval-remote>:388:23\n    at async <anonymous>:2:35\n    at lowest (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/look.spec.ts:108:18)\n    at check (/home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/look.spec.ts:168:22)\n    at /home/runner/work/chrome-or-obscura/chrome-or-obscura/work/review-desk/tests/browser/look.spec.ts:185:7"
+   ]
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /",
+   "status": "passed",
+   "ms": 325
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /viewer/",
+   "status": "passed",
+   "ms": 178
+  },
+  {
+   "test": "online.spec.ts > what search engines and chats read: /threshold/",
+   "status": "passed",
+   "ms": 161
+  },
+  {
+   "test": "online.spec.ts > who made it, and the code: on the first page only",
+   "status": "passed",
+   "ms": 372
+  },
+  {
+   "test": "online.spec.ts > the sitemap leads to every page and to nothing else",
+   "status": "passed",
+   "ms": 21
+  },
+  {
+   "test": "online.spec.ts > a missing page is not for search engines",
+   "status": "passed",
+   "ms": 69
+  }
+ ]
+}
