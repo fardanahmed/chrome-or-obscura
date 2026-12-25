@@ -13,27 +13,19 @@ const round = `(r) => [r.left, r.top, r.right, r.bottom].map(Math.round)`;
 const open = async (url, width, height, options) => { const page = await (await browser.newContext({ viewport: { width, height }, ...options })).newPage(); await page.goto(url); await page.waitForTimeout(1500); return page; };
 const one = 'http://127.0.0.1:4173/';
 const mine = 'http://127.0.0.1:4330';
-await say('portfolio: part-time in the order of the test', async () => {
-  const page = await open(`${mine}/`, 1440, 900);
-  const out = [];
-  for (const [width, height] of [[1440, 900], [390, 780], [360, 740]]) {
-    await page.setViewportSize({ width, height });
-    await page.goto(`${mine}/`);
-    out.push([width, await page.getByText('part-time', { exact: true }).evaluate((e, round) => [...e.getClientRects()].map(eval(round)), round)]);
-  }
-  return out;
-});
-await say('one-column: arrows in the pictures, slider', async () => {
+for (const abort of [false, true]) await say(`one-column: opened ${abort ? 'without app.js' : 'as it is'}`, async () => {
   const page = await open(one, 1280, 720);
-  return page.evaluate(() => ({ hop: document.querySelector('.hop').getBoundingClientRect().toJSON(), svg: document.querySelector('.hop').ownerSVGElement.getBoundingClientRect().toJSON() }));
+  if (abort) await page.route('**/app.js', (route) => route.abort());
+  await page.reload();
+  const look = () => page.evaluate(() => ({ main: document.querySelector('main').className, state: document.querySelector('main').dataset.state, app: performance.getEntriesByType('resource').length, media: ['(scripting: enabled)', '(prefers-reduced-motion: no-preference)', 'screen'].map((m) => matchMedia(m).matches), css: ['.tool .paper svg', '#got'].map((s) => { const c = getComputedStyle(document.querySelector(s)); return [c.opacity, c.animationName, c.animationDuration]; }) }));
+  const first = await look();
+  await page.waitForTimeout(3500);
+  return [first, await look()];
 });
-const steps = {
-  'import pdf.min.mjs': `import('./vendor/pdf.min.mjs').then((m) => Object.keys(m).length)`,
-  'import the worker file in the page': `import('./vendor/pdf.worker.min.mjs').then((m) => Object.keys(m))`,
-  'worker starts and answers': `new Promise((resolve) => { const w = new Worker('./vendor/pdf.worker.min.mjs', { type: 'module' }); w.onmessage = (e) => resolve(JSON.stringify(e.data).slice(0, 120)); w.onerror = (e) => resolve('error ' + e.message); setTimeout(resolve, 5000, 'nothing in 5 s'); })`,
-  'open a PDF, 10 s': `import('./vendor/pdf.min.mjs').then((m) => { m.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs'; const task = m.getDocument({ data: Uint8Array.from(atob(DATA), (l) => l.charCodeAt(0)), isEvalSupported: false, useWasm: false }); return Promise.race([task.promise.then((p) => p.numPages + ' pages', (e) => 'fails: ' + e.message), new Promise((r) => setTimeout(r, 10000, 'nothing in 10 s'))]); })`,
-  'one page: text': `import('./vendor/pdf.min.mjs').then(async (m) => { m.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs'; const pdf = await m.getDocument({ data: Uint8Array.from(atob(DATA), (l) => l.charCodeAt(0)), isEvalSupported: false, useWasm: false }).promise; const page = await pdf.getPage(1); return (await page.getTextContent()).items.length; })`,
-};
-const data = readFileSync('work/one-column/examples/two-columns.pdf').toString('base64');
-for (const [name, code] of Object.entries(steps)) await say(`pdf.js: ${name}`, async () => (await open(one, 1280, 720)).evaluate(code.replace('DATA', JSON.stringify(data))));
+await say('one-column: text places after writing', async () => {
+  const page = await open(one, 1280, 720);
+  await page.locator('.tool a[href="#write"]').click();
+  await page.waitForTimeout(2500);
+  return page.evaluate(() => { const walker = document.createTreeWalker(document.querySelector('.tool .paper'), NodeFilter.SHOW_TEXT); const range = document.createRange(); let blank = 0, all = 0; while (walker.nextNode()) { range.selectNodeContents(walker.currentNode); const n = range.getClientRects().length; all += n; if (!walker.currentNode.data.trim()) blank += n; } return { all, blank }; });
+});
 process.exit();

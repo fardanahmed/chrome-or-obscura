@@ -224,28 +224,39 @@ const examples = {
     html: '<svg width="100" height="100" style="display:block"><path d="M10 10H60V40" fill="none" stroke="red"/></svg>',
     see: (page) => page.evaluate(() => { const { width, height } = document.querySelector('path').getBoundingClientRect(); return [width, height]; }),
   },
-  'a grid cell over several rows': {
-    html: '<div style="display:grid;grid-template-columns:100px 100px;width:200px"><b style="grid-row:1 / span 9;font:20px/20px sans-serif">a</b><p style="grid-column:2;margin:0;height:50px">b</p><p style="grid-column:2;margin:0;height:50px">c</p></div>',
-    see: (page) => page.evaluate(() => ['b', 'p', 'div'].map((name) => { const { top, height } = document.querySelector(name).getBoundingClientRect(); return [top, height].map(Math.round); })),
+  'a title beside three rows, on one baseline': {
+    html: '<div style="display:grid;grid-template-columns:100px 100px;align-items:baseline;width:200px"><b style="grid-row:span 3;font:40px/40px sans-serif">a</b><p style="margin:0;height:50px">b</p><p style="margin:0;height:50px">c</p></div>',
+    see: (page) => page.evaluate(() => Math.round(document.querySelector('div').getBoundingClientRect().height)),
   },
-  'an answer from a worker': {
+  '@media (scripting: enabled)': {
+    html: '<style>@media (scripting: enabled) { p { opacity: 0 } }</style><p>x</p>',
+    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity),
+  },
+  ':is() with a longer path inside': {
+    html: '<style>[data-a]:not(.b) :is(.c .d p, #e) { opacity: 0 }</style><main data-a><div class="c"><div class="d"><p>x</p></div></div></main>',
+    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity),
+  },
+  'empty space between two blocks: how many places has it': {
+    html: '<div><p>a</p> <p>b</p></div>',
+    see: (page) =>
+      page.evaluate(() => {
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('p').nextSibling);
+        return range.getClientRects().length;
+      }),
+  },
+  'a module worker that uses import.meta': {
     html: 'x',
     see: (page) =>
-      page.evaluate(async () => {
-        const ask = (type) =>
+      page.evaluate(
+        () =>
           new Promise((resolve) => {
-            try {
-              const worker = new Worker('/worker.js', { type });
-              worker.onmessage = ({ data }) => resolve(data);
-              worker.onerror = () => resolve('error');
-              worker.postMessage(1);
-            } catch (error) {
-              resolve(error.name);
-            }
-            setTimeout(resolve, 2000, 'no answer');
-          });
-        return [await ask('classic'), await ask('module')];
-      }),
+            const worker = new Worker('/meta.js', { type: 'module' });
+            worker.onmessage = ({ data }) => resolve(data);
+            worker.onerror = ({ message }) => resolve(message || 'error');
+            setTimeout(resolve, 3000, 'no answer');
+          }),
+      ),
   },
   'a button that fades in, by its role': {
     html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
@@ -299,7 +310,7 @@ const server = createServer((request, response) => {
   const type = types[pathname.split('.')[1]];
   response.statusCode = type || pathname === '/file' ? 200 : 404;
   response.setHeader('content-type', type ?? 'text/plain');
-  response.end({ '/late.js': 'window.late = "came"', '/worker.js': 'onmessage = ({ data }) => postMessage(data + 1)' }[pathname] ?? '');
+  response.end({ '/late.js': 'window.late = "came"', '/meta.js': 'postMessage(typeof import.meta.url)' }[pathname] ?? '');
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
