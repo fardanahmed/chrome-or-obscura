@@ -27,6 +27,14 @@ runs:
         git clone -q "$repository" "work/$PROJECT"
         cd "work/$PROJECT"
         git checkout -q "$commit"
+        node -e '
+          const [file, from, to] = require("../../projects.json")[process.env.PROJECT].change ?? [];
+          if (file) {
+            const { readFileSync, writeFileSync } = require("node:fs");
+            const text = readFileSync(file, "utf8");
+            if (text.split(from).length !== 2) throw new Error(`${from} is not there once`);
+            writeFileSync(file, text.replace(from, to));
+          }'
         corepack enable
         pnpm install --frozen-lockfile
         pnpm build

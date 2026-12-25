@@ -22,6 +22,13 @@ const examples = {
       return page.evaluate(() => document.querySelector('input').files.length);
     },
   },
+  'one file from the disk': {
+    html: '<input type="file">',
+    see: async (page) => {
+      await page.locator('input').setInputFiles('README.md');
+      return page.evaluate(() => document.querySelector('input').files.length);
+    },
+  },
   'input.multiple': {
     html: '<input type="file" multiple>',
     see: (page) => page.evaluate(() => document.querySelector('input').multiple),
@@ -53,6 +60,19 @@ const examples = {
     html: '<noscript><p>No script</p></noscript><script>document.body.append("ran")</script>',
     context: { javaScriptEnabled: false },
     see: (page) => page.locator('body').innerText(),
+  },
+  'a style for pages without JavaScript': {
+    html: '<style>@media (scripting: none) { button { display: none } }</style><button>Go</button>',
+    see: (page) => page.locator('button').isVisible(),
+  },
+  'media rules that do not fit this browser': {
+    html: '',
+    see: (page) =>
+      page.evaluate(() =>
+        ['(scripting: none)', '(hover: none)', '(pointer: coarse)', '(forced-colors: active)', '(prefers-contrast: more)', '(prefers-color-scheme: dark)', '(no-such-thing: 1)'].filter(
+          (rule) => matchMedia(rule).matches,
+        ),
+      ),
   },
   'Tab goes from button to button': {
     html: '<a href="#a">A</a><button>B</button><input aria-label="C"><button>D</button>',
