@@ -101,6 +101,41 @@ const examples = {
       return page.evaluate(() => window.ended ?? 'never');
     },
   },
+  'what a slow animation shows before it starts': {
+    html: '<style>@keyframes in { from { opacity: 0 } } p { animation: in .2s both 5s }</style><p>x</p>',
+    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity),
+  },
+  'a page that sends you on (meta refresh)': {
+    html: '<meta http-equiv="refresh" content="0;url=/file">',
+    see: async (page) => {
+      await page.waitForTimeout(1500);
+      return new URL(page.url()).pathname === '/file';
+    },
+  },
+  'a link to a place further down, after a click': {
+    html: '<a href="#down">Down</a><div style="height:3000px"></div><h2 id="down">Here</h2><div style="height:3000px"></div>',
+    see: async (page) => {
+      await page.locator('a').click();
+      await page.waitForTimeout(500);
+      return page.evaluate(() => scrollY > 2000);
+    },
+  },
+  'an address with a place further down': {
+    html: '<div style="height:3000px"></div><h2 id="down">Here</h2><div style="height:3000px"></div>',
+    see: async (page) => {
+      await page.goto(`${page.url()}?again#down`);
+      await page.waitForTimeout(500);
+      return page.evaluate(() => scrollY > 2000);
+    },
+  },
+  'a PDF in the size the page asks for': {
+    html: '<style>@page { size: A5 }</style>x',
+    see: async (page) => (await page.pdf({ preferCSSPageSize: true })).subarray(0, 4).toString(),
+  },
+  'a PDF in A4': {
+    html: 'x',
+    see: async (page) => (await page.pdf({ format: 'A4' })).subarray(0, 4).toString(),
+  },
   'a button that fades in, by its role': {
     html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
     see: (page) => page.getByRole('button', { name: 'Go' }).count(),

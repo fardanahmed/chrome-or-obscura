@@ -22,7 +22,7 @@ const causes = [
   ['no list of the files a page loaded', /toHaveLength[\s\S]*woff2/],
   ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"/],
   ['`@media (scripting: none)` is applied, so the buttons are hidden', /waiting for getByRole\('button', \{ name: (\/Shown on the form\/|'Look at the form')/],
-  ['layout a little different, by 1 to 60 pixels', /toBeInViewport|fits\.ts|under the glass|toBeCloseTo|188 x 58|toBeLessThanOrEqual/],
+  ['the layout is different', /toBeInViewport|fits\.ts|under the glass|toBeCloseTo|188 x 58|toBeLessThanOrEqual/],
 ];
 const other = 'other';
 const cause = ({ errors = [] }) => causes.find(([, sign]) => sign.test(errors.join('\n')))?.[0] ?? other;

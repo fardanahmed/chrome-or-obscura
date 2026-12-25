@@ -1,5 +1,308 @@
 {
  "summary": {
+  "one-column": {
+   "tests": 43,
+   "passInAll": 9,
+   "columns": {
+    "chromium": {
+     "passed": [
+      43,
+      43,
+      43,
+      43,
+      43
+     ],
+     "seconds": [
+      56,
+      50,
+      61,
+      62,
+      59
+     ],
+     "msOfShared": [
+      9396,
+      8874,
+      9560,
+      9538,
+      9454
+     ],
+     "mbMedian": [
+      252,
+      254,
+      254,
+      255,
+      254
+     ],
+     "mbHighest": [
+      371,
+      372,
+      354,
+      376,
+      364
+     ]
+    },
+    "chromium-cdp": {
+     "passed": [
+      43,
+      43,
+      43,
+      43,
+      43
+     ],
+     "seconds": [
+      59,
+      51,
+      58,
+      59,
+      57
+     ],
+     "msOfShared": [
+      9783,
+      8881,
+      9610,
+      9757,
+      9516
+     ],
+     "mbMedian": [
+      255,
+      252,
+      253,
+      258,
+      253
+     ],
+     "mbHighest": [
+      377,
+      376,
+      391,
+      388,
+      391
+     ]
+    },
+    "obscura": {
+     "passed": [
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "seconds": [
+      170,
+      159,
+      169,
+      170,
+      169
+     ],
+     "msOfShared": [
+      10101,
+      9105,
+      9859,
+      9837,
+      9741
+     ],
+     "mbMedian": [
+      71,
+      70,
+      69,
+      69,
+      67
+     ],
+     "mbHighest": [
+      102,
+      105,
+      101,
+      102,
+      102
+     ]
+    }
+   },
+   "causes": {
+    "a switch for Chromium, which Obscura can't know (letters twice as large)": [
+     "large-letters.spec.js > letters twice as big fit a phone"
+    ],
+    "other": [
+     "page.spec.js > the saved PDF reads back in the same order",
+     "page.spec.js > the preview has as many pages as the PDF",
+     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
+     "page.spec.js > when the script does not come, the sample is there after three seconds",
+     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
+     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
+     "page.spec.js > the line never runs through a word",
+     "page.spec.js > the line is drawn again when the letters have arrived",
+     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
+    ],
+    "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
+     "page.spec.js > the sample in the page is what the tool says about it today",
+     "page.spec.js > a wrong file while the text comes out: the answer has its place already, and the sample is complete",
+     "page.spec.js > the sample comes back as it was, from a PDF and from the text box",
+     "page.spec.js > the number of a problem is on the line, where the problem is",
+     "page.spec.js > a second PDF replaces the numbers of the first, each on its own page",
+     "page.spec.js > the line draws itself for every new page, and is there at once for people who want no motion",
+     "page.spec.js > the address keeps the place, also after a PDF",
+     "page.spec.js > a broken file is explained and the resume stays",
+     "page.spec.js > a scanned page behind a page of text is named, and shown",
+     "page.spec.js > an Urdu PDF reads in the right order",
+     "page.spec.js > joined letters keep their order in a PDF of an office program",
+     "page.spec.js > an empty page, drawn letters and a form are told apart",
+     "page.spec.js > a browser without the newest functions can read a PDF",
+     "page.spec.js > a file opened before the letters have arrived is kept",
+     "page.spec.js > a file chosen before the script has arrived is opened",
+     "page.spec.js > a reader that does not load leaves the page alone",
+     "page.spec.js > a slow PDF does not replace what was opened after it",
+     "page.spec.js > a PDF opened right after a text file stays",
+     "page.spec.js > opening a text file can be undone",
+     "page.spec.js > a file can be dropped anywhere, and dragged text is left alone",
+     "page.spec.js > nothing is sent anywhere",
+     "page.spec.js > no accessibility problems, and it fits every width"
+    ],
+    "the layout is different": [
+     "page.spec.js > beside a long resume the whole left column can be read"
+    ],
+    "no download event": [
+     "page.spec.js > saving: the PDF gets the name of the person, and the text is a file too"
+    ]
+   }
+  },
+  "portfolio": {
+   "tests": 89,
+   "passInAll": 72,
+   "columns": {
+    "chromium": {
+     "passed": [
+      89,
+      89,
+      89,
+      89,
+      89
+     ],
+     "seconds": [
+      45,
+      49,
+      62,
+      52,
+      47
+     ],
+     "msOfShared": [
+      24846,
+      27807,
+      36013,
+      29493,
+      25881
+     ],
+     "mbMedian": [
+      203,
+      201,
+      204,
+      202,
+      203
+     ],
+     "mbHighest": [
+      290,
+      303,
+      333,
+      325,
+      293
+     ]
+    },
+    "chromium-cdp": {
+     "passed": [
+      89,
+      89,
+      89,
+      89,
+      89
+     ],
+     "seconds": [
+      50,
+      54,
+      69,
+      54,
+      50
+     ],
+     "msOfShared": [
+      28840,
+      31749,
+      43360,
+      31802,
+      28353
+     ],
+     "mbMedian": [
+      202,
+      202,
+      204,
+      203,
+      203
+     ],
+     "mbHighest": [
+      294,
+      325,
+      333,
+      314,
+      313
+     ]
+    },
+    "obscura": {
+     "passed": [
+      72,
+      72,
+      72,
+      72,
+      72
+     ],
+     "seconds": [
+      101,
+      104,
+      115,
+      103,
+      99
+     ],
+     "msOfShared": [
+      20655,
+      22350,
+      28140,
+      21527,
+      19608
+     ],
+     "mbMedian": [
+      73,
+      74,
+      74,
+      76,
+      73
+     ],
+     "mbHighest": [
+      116,
+      121,
+      115,
+      120,
+      117
+     ]
+    }
+   },
+   "causes": {
+    "other": [
+     "layout.spec.ts > with the letters of the browser at 200 % on a phone, nothing sticks out and no word falls into pieces",
+     "smoke.spec.ts > the old project address still works",
+     "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
+     "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
+     "smoke.spec.ts > a link to a demo opens it with nothing over its first line, and one \"back\" returns to the same place",
+     "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
+    ],
+    "the layout is different": [
+     "smoke.spec.ts > an article on a wide screen has a card beside it that stays in view and never covers the text",
+     "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript",
+     "smoke.spec.ts > / at 1440 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > / at 390 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > / at 320 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /projects/nexushq/ at 1440 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /projects/nexushq/ at 390 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /projects/nexushq/ at 320 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /writing/six-people-one-slot/ at 1440 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /writing/six-people-one-slot/ at 390 px: \"Write to me\" in the header reaches the contact block",
+     "smoke.spec.ts > /writing/six-people-one-slot/ at 320 px: \"Write to me\" in the header reaches the contact block"
+    ]
+   }
+  },
   "review-desk": {
    "tests": 46,
    "passInAll": 15,
@@ -129,7 +432,7 @@
     "Tab moves no focus": [
      "desk.spec.ts > with the keyboard only, from the first screen to the end"
     ],
-    "layout a little different, by 1 to 60 pixels": [
+    "the layout is different": [
      "desk.spec.ts > no answer looks preferred, on the first screen and in the desk",
      "desk.spec.ts > the first screen: the marked field, the question and the answers, without scrolling",
      "desk.spec.ts > on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up",
@@ -492,7 +795,7 @@
      "tool.spec.ts > only files that do not work: it says why, and shows another way",
      "tool.spec.ts > answers that are not downloaded are not lost by accident"
     ],
-    "layout a little different, by 1 to 60 pixels": [
+    "the layout is different": [
      "look.spec.ts > the first screen shows the question and its row, the headline, and the button"
     ],
     "Tab moves no focus": [
