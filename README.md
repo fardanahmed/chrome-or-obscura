@@ -4,7 +4,7 @@ Obscura v0.2.9, measured on 26 December 2026. [Obscura](https://github.com/h4ckf
 
 I took the browser tests of four of my own projects and ran them unchanged, five times each, in Chromium and in Obscura.
 
-**Read this before the numbers:** three of the four projects are tools that work with files. You drop a PDF or a text in, and get a file out. Playwright can't give Obscura a file yet, so most of their tests stop there. The fourth, my portfolio, is a site of ordinary pages.
+**Read this before the numbers:** three of the four projects are tools that work with files. You drop a PDF or a text in, and get a file out. Obscura can't take a file from Playwright yet, so many of their tests stop there. The fourth, my portfolio, is a site of ordinary pages.
 
 | Project | Tests | Chromium | Chromium over CDP | Obscura |
 |---|---|---|---|---|
@@ -13,11 +13,11 @@ I took the browser tests of four of my own projects and ran them unchanged, five
 | Review Desk: a person checks what a scanner read | 46 | 46 | 46 | **15** |
 | Stack to Sheet: PDF forms into one spreadsheet | 40 | 40 | 40 | **2** |
 
-All five rounds gave the same numbers. Obscura never crashed. The middle column is there to be fair: it is the same Chromium, connected in the way Obscura is. It passes everything, so the connection is not to blame.
+In all five rounds the same number of tests passed. Obscura never crashed. The middle column is there to be fair: it is the same Chromium, connected in the way Obscura is. It passes everything, so the connection is not to blame.
 
 ## Use it, or not?
 
-**Worth a try** for reading pages: open, wait, find by role and text, click, type, read what is there. It mostly needs about a third of the memory.
+**Worth a try** for reading pages: open, wait, find by role and text, click, type, read what is there. Most of the time it needs about a third of the memory, at its peak not always. I judge this from the tests that pass; I did not measure reading alone.
 
 **Not yet** in place of Chrome in a test suite, when the tests
 
@@ -34,6 +34,8 @@ All five rounds gave the same numbers. Obscura never crashed. The middle column 
 |---|---|---|---|
 | Memory, portfolio: middle, highest | 203, 303 MB | 203, 314 MB | **74, 117 MB** |
 | Memory, Review Desk | 240, 407 MB | 243, 418 MB | **77, 314 MB** |
+| Memory, One Column | 254, 371 MB | 253, 388 MB | **69, 102 MB** |
+| Memory, Stack to Sheet | 246, 442 MB | 247, 439 MB | **78, 108 MB** |
 | The 72 tests of the portfolio that pass in all three | 27.8 s | 31.7 s | **21.5 s** |
 | The 9 of One Column | 9.5 s | 9.6 s | 9.8 s |
 | The 15 of Review Desk | 8.6 s | 9.2 s | 9.3 s |
@@ -46,22 +48,23 @@ A test stops at its first problem, so there may be more behind it.
 
 | First problem | Portfolio | One Column | Review Desk | Stack to Sheet | Known to them |
 |---|---|---|---|---|---|
-| A file can't be given to the page (`DataTransfer`, `input.multiple`) | | 22 | 12 | 15 | [#1406](https://github.com/h4ckf0r0day/obscura/issues/1406), [#1831](https://github.com/h4ckf0r0day/obscura/issues/1831), fix open |
+| A file can't be given to the page (`DataTransfer`, `input.multiple`) | | 22 | 12 | 15 | [#1406](https://github.com/h4ckf0r0day/obscura/issues/1406) (fix open), [#1831](https://github.com/h4ckf0r0day/obscura/issues/1831) |
 | `@media (scripting: none)` is applied although JavaScript runs, and hides the buttons | | | | 15 | not found |
-| The layout is different | 11 | 1 | 8 | | "long-tail CSS" is on their list of limits |
+| A link to a place further down stays at the top | 10 |  |  |  | not found |
+| The layout is different |  |  | 8 |  | "long-tail CSS" is on their list of limits |
 | No download event | | 1 | 4 | | [#1541](https://github.com/h4ckf0r0day/obscura/issues/1541) |
 | `fetch()` of a `data:` address | | | 2 | 1 | [#907](https://github.com/h4ckf0r0day/obscura/issues/907) |
-| A PDF in the size the page asks for. It says so clearly | | 2 | | | on their list of limits |
-| Tab moves no focus | | | 1 | 1 | [#1354](https://github.com/h4ckf0r0day/obscura/pull/1354), closed |
-| `page.route` doesn't hold back a script, or replace a module | | | 1 | 1 | not found |
+| A PDF in the size the page asks for. It says so clearly |  | 1 |  |  | on their list of limits |
+| Tab moves no focus | | | 1 | 1 | a fix, [#1354](https://github.com/h4ckf0r0day/obscura/pull/1354), was closed without a merge |
+| `page.route` doesn't hold back a script, or replace a module | | | 1 | 1 | [#643](https://github.com/h4ckf0r0day/obscura/issues/643) is close |
 | JavaScript can't be switched off | | | 1 | 1 | not found |
 | `<meta http-equiv="refresh">`, `animationend`, "back" at the old place, list of loaded files | 2 | | 1 | 1 | [#2006](https://github.com/h4ckf0r0day/obscura/issues/2006), [#2034](https://github.com/h4ckf0r0day/obscura/issues/2034), the others not found |
 | My test starts Chromium with a switch that Obscura can't know | 1 | 1 | 1 | 3 | not their fault |
-| Not looked into | 3 | 7 | | | |
+| Not looked into | 4 | 9 |  |  | |
 
 "Not found" means: not in their issues when I searched on 26 December 2026.
 
-One of these looked like the whole story of Stack to Sheet: the style rule that hides 15 tests' buttons. So I took that one rule out of my page and ran everything again. Then 1 test passes instead of 2, because the files come next.
+One of these looked like the whole story of Stack to Sheet: the style rule that hides 15 tests' buttons. So I took that one rule out of my page and ran everything again. It didn't help: 1 test passed instead of 2, and the tests stopped by files went from 15 to 27. Chromium lost one as well (39 of 40), because my test for pages without JavaScript needs that rule.
 
 ## The smallest page for each
 
