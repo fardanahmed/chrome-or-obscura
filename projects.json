@@ -7,6 +7,6 @@
   "review-desk": {
     "repository": "https://github.com/fardanahmed/review-desk",
     "commit": "02235d5e2f4bbf675bcadd9994aa5588e6a8d11a",
-    "arguments": []
+    "arguments": ["--project=chromium"]
   }
 }

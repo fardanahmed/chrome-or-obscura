@@ -1,0 +1,152 @@
+// node examples.mjs: the smallest page for each cause of a failure. COLUMN says which browser, as in run.mjs.
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const { chromium } = createRequire(new URL('work/stack-to-sheet/package.json', import.meta.url))('@playwright/test');
+const file = (name) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('x') });
+
+/** `html` is the page, `see` is what a test would look at. The right answer is what Chromium says. */
+const examples = {
+  'one file into an input': {
+    html: '<input type="file">',
+    see: async (page) => {
+      await page.locator('input').setInputFiles([file('a.txt')]);
+      return page.evaluate(() => document.querySelector('input').files.length);
+    },
+  },
+  'two files into an input with multiple': {
+    html: '<input type="file" multiple>',
+    see: async (page) => {
+      await page.locator('input').setInputFiles([file('a.txt'), file('b.txt')]);
+      return page.evaluate(() => document.querySelector('input').files.length);
+    },
+  },
+  'input.multiple': {
+    html: '<input type="file" multiple>',
+    see: (page) => page.evaluate(() => document.querySelector('input').multiple),
+  },
+  'new DataTransfer(), for a drop': {
+    html: '',
+    see: (page) => page.evaluate(() => typeof new DataTransfer().items),
+  },
+  'a download from a blob': {
+    html: `<button>Save</button><script>document.querySelector('button').onclick = () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['x'])); a.download = 'a.txt'; a.click(); }</script>`,
+    see: async (page) => {
+      const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), page.locator('button').click()]);
+      return download.suggestedFilename();
+    },
+  },
+  'a download from the server': {
+    html: '<a href="/file" download="a.txt">Save</a>',
+    see: async (page) => {
+      const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), page.locator('a').click()]);
+      return download.suggestedFilename();
+    },
+  },
+  'fetch of a data: address': {
+    html: '',
+    see: (page) => page.evaluate(async () => (await fetch('data:text/plain,abc')).text()),
+  },
+  'JavaScript switched off': {
+    html: '<noscript><p>No script</p></noscript><script>document.body.append("ran")</script>',
+    context: { javaScriptEnabled: false },
+    see: (page) => page.locator('body').innerText(),
+  },
+  'Tab goes from button to button': {
+    html: '<a href="#a">A</a><button>B</button><input aria-label="C"><button>D</button>',
+    see: async (page) => {
+      const seen = [];
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press('Tab');
+        seen.push(await page.evaluate(() => document.activeElement.tagName));
+      }
+      return seen;
+    },
+  },
+  'animationend': {
+    html: `<style>@keyframes in { from { opacity: 0 } } p { animation: in .2s both .2s }</style><p>x</p>
+      <script>addEventListener('animationend', (event) => (window.ended = event.animationName))</script>`,
+    see: async (page) => {
+      await page.waitForTimeout(1500);
+      return page.evaluate(() => window.ended ?? 'never');
+    },
+  },
+  'a button that fades in, by its role': {
+    html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
+    see: (page) => page.getByRole('button', { name: 'Go' }).count(),
+  },
+  'a button by role, name in two parts': {
+    html: '<button><span>Shown on the form</span><b>1,050.00</b></button>',
+    see: (page) => page.getByRole('button', { name: /Shown on the form/ }).count(),
+  },
+  'a script held back with page.route': {
+    html: '<script src="/late.js"></script>',
+    before: (page) =>
+      page.route('**/late.js', async (route) => {
+        await new Promise((done) => setTimeout(done, 1500));
+        await route.continue();
+      }),
+    goto: { waitUntil: 'commit' },
+    see: async (page) => {
+      await page.waitForTimeout(500);
+      const early = await page.evaluate(() => window.late ?? 'not yet');
+      await page.waitForTimeout(2500);
+      return [early, await page.evaluate(() => window.late ?? 'never')];
+    },
+  },
+  'a module made up with route.fulfill': {
+    html: '',
+    before: (page) =>
+      page.route('**/made-up.js', (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: 'export const x = 7' }),
+      ),
+    see: (page) => page.evaluate(async () => (await import('/made-up.js')).x),
+  },
+  'a fetch answered with route.fulfill': {
+    html: '',
+    before: (page) => page.route('**/made-up.txt', (route) => route.fulfill({ body: 'seven' })),
+    see: (page) => page.evaluate(async () => (await fetch('/made-up.txt')).text()),
+  },
+  'which files the page loaded': {
+    html: '<link rel="stylesheet" href="/a.css"><script src="/a.js"></script>',
+    see: (page) => page.evaluate(() => performance.getEntriesByType('resource').map(({ name }) => new URL(name).pathname).sort()),
+  },
+};
+
+const server = createServer((request, response) => {
+  const { pathname } = new URL(request.url, 'http://localhost');
+  const types = { css: 'text/css', js: 'text/javascript' };
+  if (pathname.startsWith('/page/')) {
+    response.setHeader('content-type', 'text/html; charset=utf-8');
+    return response.end(`<!doctype html><title>x</title><body>${examples[decodeURIComponent(pathname.slice(6))].html}`);
+  }
+  const type = types[pathname.split('.')[1]];
+  response.statusCode = type || pathname === '/file' ? 200 : 404;
+  response.setHeader('content-type', type ?? 'text/plain');
+  response.end(pathname === '/late.js' ? 'window.late = "came"' : '');
+}).listen(0);
+const base = `http://localhost:${server.address().port}`;
+
+const browser = await chromium.launch();
+const results = {};
+for (const [name, { context: options, before, goto, see }] of Object.entries(examples)) {
+  const context = await browser.newContext(options);
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    await before?.(page);
+    await page.goto(`${base}/page/${encodeURIComponent(name)}`, goto);
+    results[name] = await see(page);
+  } catch (error) {
+    results[name] = `Error: ${error.message.replace(/\x1b\[[0-9;]*m/g, '').split('\n')[0].slice(0, 200)}`;
+  }
+  console.log(`${name}: ${JSON.stringify(results[name])}`);
+  await context.close().catch(() => {});
+}
+mkdirSync('results', { recursive: true });
+writeFileSync(`results/examples-${process.env.COLUMN ?? 'chromium'}.json`, `${JSON.stringify(results, null, 1)}\n`);
+await browser.close();
+server.close();
+process.exit();

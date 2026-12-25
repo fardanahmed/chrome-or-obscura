@@ -11,10 +11,6 @@ on:
 permissions:
   contents: read
 
-env:
-  OBSCURA_VERSION: v0.2.9
-  OBSCURA_SHA256: c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25
-
 jobs:
   measure:
     runs-on: ubuntu-24.04
@@ -28,26 +24,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: ./.github/setup
         with:
-          node-version: 22
-      - name: Obscura, the official build with rendering, checked
-        run: |
-          curl -sSfL -o obscura.tar.gz "https://github.com/h4ckf0r0day/obscura/releases/download/$OBSCURA_VERSION/obscura-x86_64-linux.tar.gz"
-          echo "$OBSCURA_SHA256  obscura.tar.gz" | sha256sum -c
-          mkdir -p work/obscura && tar -xzf obscura.tar.gz -C work/obscura
-          find work/obscura -type f | head
-          echo "OBSCURA=$(realpath "$(find work/obscura -type f -name obscura | head -1)")" >> "$GITHUB_ENV"
-      - name: The project, built
-        run: |
-          read -r repository commit < <(jq -r '."${{ matrix.project }}" | "\(.repository) \(.commit)"' projects.json)
-          git clone -q "$repository" work/${{ matrix.project }}
-          cd work/${{ matrix.project }}
-          git checkout -q "$commit"
-          corepack enable
-          pnpm install --frozen-lockfile
-          pnpm build
-          pnpm exec playwright install --with-deps chromium
+          project: ${{ matrix.project }}
       - run: node run.mjs ${{ matrix.project }} chromium ${{ matrix.round }}
       - run: node run.mjs ${{ matrix.project }} chromium-cdp ${{ matrix.round }}
       - run: node run.mjs ${{ matrix.project }} obscura ${{ matrix.round }}

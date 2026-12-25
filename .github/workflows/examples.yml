@@ -1,0 +1,35 @@
+name: Examples
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --require ${{ github.workspace }}/over-cdp.cjs
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/setup
+        with:
+          project: stack-to-sheet
+      - run: COLUMN=chromium node examples.mjs
+      - run: COLUMN=chromium-cdp node examples.mjs
+      - run: COLUMN=obscura BROWSER_LOG=results/examples.log node examples.mjs
+      - name: A closer look at one real page
+        if: always()
+        run: |
+          (cd work/stack-to-sheet && NODE_OPTIONS= npx astro preview --port 4180 > /dev/null 2>&1 &)
+          timeout 60 bash -c 'until curl -sf -o /dev/null http://localhost:4180/stack-to-sheet/; do sleep 1; done'
+          for c in chromium-cdp obscura; do echo "== $c"; COLUMN=$c timeout 200 node look.mjs || true; done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: examples
+          path: results

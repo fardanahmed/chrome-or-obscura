@@ -47,6 +47,7 @@ const tests = [];
 const walk = (suite, above) => {
   const path = suite.title === suite.file ? [suite.file] : [...above, suite.title];
   for (const spec of suite.specs) {
+    if (spec.tests.length !== 1) throw new Error(`${spec.title} ran in ${spec.tests.length} browsers`);
     const { status, duration, errors } = spec.tests[0].results.at(-1);
     tests.push({
       test: [...path, spec.title].join(' > '),

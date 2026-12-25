@@ -1,0 +1,33 @@
+name: Obscura and one of the projects
+inputs:
+  project:
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - name: Obscura, the official build with rendering, checked
+      shell: bash
+      env:
+        VERSION: v0.2.9
+        SHA256: c96b3997f6a9993b113d3f680d4c0799583dace51bc6329803b34d9ec9c71b25
+      run: |
+        curl -sSfL -o obscura.tar.gz "https://github.com/h4ckf0r0day/obscura/releases/download/$VERSION/obscura-x86_64-linux.tar.gz"
+        echo "$SHA256  obscura.tar.gz" | sha256sum -c
+        mkdir -p work/obscura && tar -xzf obscura.tar.gz -C work/obscura
+        echo "OBSCURA=$(realpath "$(find work/obscura -type f -name obscura | head -1)")" >> "$GITHUB_ENV"
+    - name: The project, built
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+      run: |
+        read -r repository commit < <(jq -r --arg p "$PROJECT" '.[$p] | "\(.repository) \(.commit)"' projects.json)
+        git clone -q "$repository" "work/$PROJECT"
+        cd "work/$PROJECT"
+        git checkout -q "$commit"
+        corepack enable
+        pnpm install --frozen-lockfile
+        pnpm build
+        pnpm exec playwright install --with-deps chromium
