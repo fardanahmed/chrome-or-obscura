@@ -6,6 +6,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const { chromium } = createRequire(new URL('work/stack-to-sheet/package.json', import.meta.url))('@playwright/test');
 const file = (name) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('x') });
 
+/** How far down the page is, in thousands of pixels. */
+const thousands = (page) => page.evaluate(() => Math.round(scrollY / 1000));
+
 /** `html` is the page, `see` is what a test would look at. The right answer is what Chromium says. */
 const examples = {
   'one file into an input': {
@@ -117,7 +120,7 @@ const examples = {
     see: async (page) => {
       await page.locator('a').click();
       await page.waitForTimeout(500);
-      return page.evaluate(() => scrollY > 2000);
+      return thousands(page);
     },
   },
   'an address with a place further down': {
@@ -125,7 +128,18 @@ const examples = {
     see: async (page) => {
       await page.goto(`${page.url()}?again#down`);
       await page.waitForTimeout(500);
-      return page.evaluate(() => scrollY > 2000);
+      return thousands(page);
+    },
+  },
+  'scrolled down, gone to another page, and back': {
+    html: '<div style="height:6000px"></div>',
+    see: async (page) => {
+      await page.evaluate(() => scrollTo(0, 3000));
+      const down = await thousands(page);
+      await page.goto(`${base}/file`);
+      await page.goBack();
+      await page.waitForTimeout(500);
+      return [down, await thousands(page)];
     },
   },
   'a PDF in the size the page asks for': {

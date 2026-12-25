@@ -18,9 +18,12 @@ const causes = [
   ['Tab moves no focus', /Tab never reached|^Error: "Stack to Sheet/],
   ['page.route: a script is not held back, a module is not replaced', /returned HTTP 404|Review desk' \}\)\s+Expected: 0|"no question left"/],
   ['`animationend` never comes', /locator\('\.play'\)/],
+  ['`<meta http-equiv="refresh">` sends nobody on', /time-off-service/],
+  ['"back" starts at the top of the page again', /Expected: > \d+\s+Received:\s+0/],
+  ['a PDF in the size the page asks for: refused, with a clear message', /preferCSSPageSize/],
   ['the page runs its scripts although JavaScript is off', /locator\('(\.off|noscript p)'\)/],
   ['no list of the files a page loaded', /toHaveLength[\s\S]*woff2/],
-  ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"/],
+  ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"|"letters": 32/],
   ['`@media (scripting: none)` is applied, so the buttons are hidden', /waiting for getByRole\('button', \{ name: (\/Shown on the form\/|'Look at the form')/],
   ['the layout is different', /toBeInViewport|fits\.ts|under the glass|toBeCloseTo|188 x 58|toBeLessThanOrEqual/],
 ];
