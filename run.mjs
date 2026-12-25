@@ -25,7 +25,7 @@ function memory() {
 const samples = [];
 const sampler = existsSync('/proc') && setInterval(() => samples.push(memory()), 250);
 
-const child = spawn('npx', ['playwright', 'test', ...more, '--trace', 'off', '--retries', '0', '--reporter', 'json'], {
+const child = spawn('npx', ['playwright', 'test', ...more, '--trace', 'off', '--retries', '0', '--workers', '1', '--reporter', 'json'], {
   cwd: `work/${project}`,
   shell: process.platform === 'win32',
   stdio: ['ignore', 'ignore', 'inherit'],

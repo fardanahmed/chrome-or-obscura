@@ -16,13 +16,16 @@ const causes = [
   ['no download event', /waiting for event "download"/],
   ['`fetch` of a `data:` address', /AbortError: net::ERR_FAILED/],
   ['Tab moves no focus', /Tab never reached|^Error: "Stack to Sheet/],
-  ['page.route: a script is not held back, a module is not replaced', /returned HTTP 404|Expected: 0\s+Received: 1/],
+  ['page.route: a script is not held back, a module is not replaced', /returned HTTP 404|Review desk' \}\)\s+Expected: 0|"no question left"/],
+  ['`animationend` never comes', /locator\('\.play'\)/],
   ['the page runs its scripts although JavaScript is off', /locator\('(\.off|noscript p)'\)/],
   ['no list of the files a page loaded', /toHaveLength[\s\S]*woff2/],
   ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"/],
   ['`@media (scripting: none)` is applied, so the buttons are hidden', /waiting for getByRole\('button', \{ name: (\/Shown on the form\/|'Look at the form')/],
+  ['layout a little different, by 1 to 60 pixels', /toBeInViewport|fits\.ts|under the glass|toBeCloseTo|188 x 58|toBeLessThanOrEqual/],
 ];
-const cause = ({ errors = [] }) => causes.find(([, sign]) => sign.test(errors.join('\n')))?.[0] ?? 'layout or style a little different';
+const other = 'other';
+const cause = ({ errors = [] }) => causes.find(([, sign]) => sign.test(errors.join('\n')))?.[0] ?? other;
 
 const summary = {};
 for (const project of projects) {
@@ -54,7 +57,7 @@ for (const [project, { passInAll, columns: found }] of Object.entries(summary)) 
   console.log(row([`${project}, MB, middle and highest`, '', ...columns.map((column) => `${middle(found[column].mbMedian)}, ${middle(found[column].mbHighest)}`)]));
 }
 console.log(`\n${row(['What stops a test in Obscura first', ...projects])}\n${row(Array(projects.length + 1).fill('---'))}`);
-for (const [name] of [...causes, ['layout or style a little different']]) {
+for (const [name] of [...causes, [other]]) {
   const counts = projects.map((project) => summary[project].causes[name]?.length ?? 0);
   if (counts.some(Boolean)) console.log(row([name, ...counts]));
 }

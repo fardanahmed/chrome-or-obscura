@@ -35,7 +35,6 @@ runs:
             if (text.split(from).length !== 2) throw new Error(`${from} is not there once`);
             writeFileSync(file, text.replace(from, to));
           }'
-        corepack enable
-        pnpm install --frozen-lockfile
-        pnpm build
-        pnpm exec playwright install --with-deps chromium
+        if [ -f pnpm-lock.yaml ]; then corepack enable; pnpm install --frozen-lockfile; else npm ci; fi
+        npm run build
+        npx playwright install --with-deps chromium

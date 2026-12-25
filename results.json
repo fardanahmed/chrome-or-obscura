@@ -1,0 +1,619 @@
+{
+ "summary": {
+  "review-desk": {
+   "tests": 46,
+   "passInAll": 15,
+   "columns": {
+    "chromium": {
+     "passed": [
+      46,
+      46,
+      46,
+      46,
+      46
+     ],
+     "seconds": [
+      39,
+      31,
+      39,
+      40,
+      39
+     ],
+     "msOfShared": [
+      8341,
+      6882,
+      8707,
+      8806,
+      8647
+     ],
+     "mbMedian": [
+      238,
+      240,
+      245,
+      243,
+      240
+     ],
+     "mbHighest": [
+      407,
+      452,
+      397,
+      398,
+      422
+     ]
+    },
+    "chromium-cdp": {
+     "passed": [
+      46,
+      46,
+      46,
+      46,
+      46
+     ],
+     "seconds": [
+      44,
+      30,
+      41,
+      42,
+      41
+     ],
+     "msOfShared": [
+      9559,
+      6593,
+      9227,
+      9352,
+      9197
+     ],
+     "mbMedian": [
+      242,
+      243,
+      243,
+      247,
+      247
+     ],
+     "mbHighest": [
+      384,
+      440,
+      421,
+      395,
+      418
+     ]
+    },
+    "obscura": {
+     "passed": [
+      15,
+      15,
+      15,
+      15,
+      15
+     ],
+     "seconds": [
+      186,
+      170,
+      187,
+      187,
+      187
+     ],
+     "msOfShared": [
+      8964,
+      6135,
+      9276,
+      9351,
+      10060
+     ],
+     "mbMedian": [
+      74,
+      77,
+      77,
+      74,
+      77
+     ],
+     "mbHighest": [
+      314,
+      315,
+      309,
+      314,
+      309
+     ]
+    }
+   },
+   "causes": {
+    "page.route: a script is not held back, a module is not replaced": [
+     "desk.spec.ts > a press before the script is there is not lost"
+    ],
+    "no download event": [
+     "desk.spec.ts > accept, correct, can't read, spot check, and what is downloaded",
+     "desk.spec.ts > two people: not done after one, not done by the same person, done when they agree",
+     "desk.spec.ts > a kind of field can have a limit of its own",
+     "desk.spec.ts > what was not found is asked for, also when the reader says nothing about it"
+    ],
+    "Tab moves no focus": [
+     "desk.spec.ts > with the keyboard only, from the first screen to the end"
+    ],
+    "layout a little different, by 1 to 60 pixels": [
+     "desk.spec.ts > no answer looks preferred, on the first screen and in the desk",
+     "desk.spec.ts > the first screen: the marked field, the question and the answers, without scrolling",
+     "desk.spec.ts > on a phone: the answers are on the first screen, the page stays on top, no keyboard jumps up",
+     "desk.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > the mark is on the date, and the glass lies on the paper but on no writing, from 320 to 1920 px",
+     "look.spec.ts > under the mouse the handwriting grows where it stands"
+    ],
+    "`fetch` of a `data:` address": [
+     "desk.spec.ts > light for everyone, also when the computer is set to dark",
+     "look.spec.ts > all text can be read on what is really behind it"
+    ],
+    "no list of the files a page loaded": [
+     "desk.spec.ts > the typeface is one file from our own address, and the header is one row on a phone"
+    ],
+    "the page runs its scripts although JavaScript is off": [
+     "desk.spec.ts > without JavaScript > the pages say what they are"
+    ],
+    "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
+     "files.spec.ts > a wrong file gets a plain sentence, and the page goes on working",
+     "files.spec.ts > nothing leaves the browser, and the browser would not let it",
+     "files.spec.ts > Tesseract gives places in pixels: they are shown when the picture comes, and the answers stay",
+     "files.spec.ts > a PDF is drawn in the browser, and each page shows its own fields",
+     "files.spec.ts > answers that are not downloaded are not lost by accident",
+     "files.spec.ts > a page that was there first stays for the result, and goes when another result comes",
+     "files.spec.ts > a page turned or cut in another way than the one the reader saw is pointed out",
+     "files.spec.ts > two results at once: the last one is opened, and it says so",
+     "files.spec.ts > files can be dropped",
+     "files.spec.ts > a long result shows the first fields, and more when asked",
+     "files.spec.ts > with 10,000 words the box still answers at once",
+     "files.spec.ts > the official samples open"
+    ],
+    "a switch for Chromium, which Obscura can't know (letters twice as large)": [
+     "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways"
+    ]
+   }
+  },
+  "stack-to-sheet": {
+   "tests": 40,
+   "passInAll": 2,
+   "columns": {
+    "chromium": {
+     "passed": [
+      40,
+      40,
+      40,
+      40,
+      40
+     ],
+     "seconds": [
+      55,
+      44,
+      38,
+      50,
+      41
+     ],
+     "msOfShared": [
+      767,
+      634,
+      503,
+      717,
+      632
+     ],
+     "mbMedian": [
+      246,
+      246,
+      245,
+      245,
+      250
+     ],
+     "mbHighest": [
+      461,
+      442,
+      442,
+      432,
+      444
+     ]
+    },
+    "chromium-cdp": {
+     "passed": [
+      40,
+      40,
+      40,
+      40,
+      40
+     ],
+     "seconds": [
+      54,
+      45,
+      39,
+      49,
+      43
+     ],
+     "msOfShared": [
+      891,
+      689,
+      538,
+      775,
+      652
+     ],
+     "mbMedian": [
+      249,
+      246,
+      247,
+      249,
+      247
+     ],
+     "mbHighest": [
+      429,
+      442,
+      439,
+      432,
+      440
+     ]
+    },
+    "obscura": {
+     "passed": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "seconds": [
+      510,
+      499,
+      491,
+      506,
+      496
+     ],
+     "msOfShared": [
+      1004,
+      823,
+      595,
+      949,
+      749
+     ],
+     "mbMedian": [
+      78,
+      78,
+      78,
+      77,
+      78
+     ],
+     "mbHighest": [
+      115,
+      117,
+      108,
+      106,
+      107
+     ]
+    }
+   },
+   "causes": {
+    "a switch for Chromium, which Obscura can't know (letters twice as large)": [
+     "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways"
+    ],
+    "`@media (scripting: none)` is applied, so the buttons are hidden": [
+     "look.spec.ts > 280 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 360 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 390 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 600 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 768 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1024 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1100 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1280 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1440 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1920 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > no faults that a program can find",
+     "tool.spec.ts > the six samples: one question, one press, and the download has the answer",
+     "tool.spec.ts > the picture of a question shows the place on the form, for a sample too",
+     "tool.spec.ts > an answer that is pressed before the script is there is not lost"
+    ],
+    "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
+     "look.spec.ts > on a phone the name stays in view while the table moves under it",
+     "tool.spec.ts > a stack of my own: what is read, what is asked, what is said, and nothing leaves the browser",
+     "tool.spec.ts > PDF.js comes with the first file and not before",
+     "tool.spec.ts > typed, left for later, and the same answer for all",
+     "tool.spec.ts > without **/pdf.worker.min.mjs the page says that it is not the file",
+     "tool.spec.ts > without **/_astro/pdf.*.js the page says that it is not the file",
+     "tool.spec.ts > one file with several pages: six forms or one, and one press changes it",
+     "tool.spec.ts > two kinds of forms: two tables on the page, two sheets in one Excel file",
+     "tool.spec.ts > a form with nothing on it, two tables, and one file that has to go again",
+     "tool.spec.ts > a long stack: it says how far it is, stops, goes on, and shows the row of a question",
+     "tool.spec.ts > files that come while others are read are read after them",
+     "tool.spec.ts > a hundred scans are one line, and every name can be seen",
+     "tool.spec.ts > files that are in the table already are not counted twice",
+     "tool.spec.ts > only files that do not work: it says why, and shows another way",
+     "tool.spec.ts > answers that are not downloaded are not lost by accident"
+    ],
+    "Tab moves no focus": [
+     "look.spec.ts > the whole way with the keyboard, and it is seen where I am"
+    ],
+    "`fetch` of a `data:` address": [
+     "look.spec.ts > all text can be read on what is really behind it"
+    ],
+    "the page runs its scripts although JavaScript is off": [
+     "look.spec.ts > without JavaScript > everything can be read, and it says what is missing"
+    ],
+    "page.route: a script is not held back, a module is not replaced": [
+     "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back"
+    ],
+    "`animationend` never comes": [
+     "tool.spec.ts > the opening: rows at once on a phone, one by one when somebody asks, and over when it has run"
+    ]
+   }
+  },
+  "stack-to-sheet-without-one-rule": {
+   "tests": 40,
+   "passInAll": 1,
+   "columns": {
+    "chromium": {
+     "passed": [
+      39,
+      39,
+      39,
+      39,
+      39
+     ],
+     "seconds": [
+      59,
+      53,
+      51,
+      47,
+      59
+     ],
+     "msOfShared": [
+      294,
+      286,
+      254,
+      257,
+      324
+     ],
+     "mbMedian": [
+      239,
+      238,
+      241,
+      237,
+      240
+     ],
+     "mbHighest": [
+      437,
+      460,
+      432,
+      434,
+      457
+     ]
+    },
+    "chromium-cdp": {
+     "passed": [
+      39,
+      39,
+      39,
+      39,
+      39
+     ],
+     "seconds": [
+      61,
+      54,
+      52,
+      48,
+      65
+     ],
+     "msOfShared": [
+      421,
+      275,
+      253,
+      250,
+      314
+     ],
+     "mbMedian": [
+      240,
+      239,
+      240,
+      239,
+      242
+     ],
+     "mbHighest": [
+      419,
+      427,
+      438,
+      437,
+      458
+     ]
+    },
+    "obscura": {
+     "passed": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seconds": [
+      118,
+      104,
+      102,
+      97,
+      120
+     ],
+     "msOfShared": [
+      290,
+      232,
+      230,
+      240,
+      285
+     ],
+     "mbMedian": [
+      79,
+      72,
+      77,
+      77,
+      77
+     ],
+     "mbHighest": [
+      120,
+      114,
+      113,
+      124,
+      120
+     ]
+    }
+   },
+   "causes": {
+    "a switch for Chromium, which Obscura can't know (letters twice as large)": [
+     "letters.spec.ts > letters at 200 %, 320 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 390 px: nothing is cut off, nothing scrolls sideways",
+     "letters.spec.ts > letters at 200 %, 1440 px: nothing is cut off, nothing scrolls sideways"
+    ],
+    "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
+     "look.spec.ts > 280 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 320 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 360 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 390 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 600 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 768 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1024 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1100 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1280 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1440 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > 1920 px: nothing is cut off, nothing scrolls sideways",
+     "look.spec.ts > on a phone the name stays in view while the table moves under it",
+     "look.spec.ts > no faults that a program can find",
+     "tool.spec.ts > a stack of my own: what is read, what is asked, what is said, and nothing leaves the browser",
+     "tool.spec.ts > PDF.js comes with the first file and not before",
+     "tool.spec.ts > typed, left for later, and the same answer for all",
+     "tool.spec.ts > without **/pdf.worker.min.mjs the page says that it is not the file",
+     "tool.spec.ts > without **/_astro/pdf.*.js the page says that it is not the file",
+     "tool.spec.ts > one file with several pages: six forms or one, and one press changes it",
+     "tool.spec.ts > two kinds of forms: two tables on the page, two sheets in one Excel file",
+     "tool.spec.ts > a form with nothing on it, two tables, and one file that has to go again",
+     "tool.spec.ts > a long stack: it says how far it is, stops, goes on, and shows the row of a question",
+     "tool.spec.ts > files that come while others are read are read after them",
+     "tool.spec.ts > a hundred scans are one line, and every name can be seen",
+     "tool.spec.ts > files that are in the table already are not counted twice",
+     "tool.spec.ts > only files that do not work: it says why, and shows another way",
+     "tool.spec.ts > answers that are not downloaded are not lost by accident"
+    ],
+    "layout a little different, by 1 to 60 pixels": [
+     "look.spec.ts > the first screen shows the question and its row, the headline, and the button"
+    ],
+    "Tab moves no focus": [
+     "look.spec.ts > the whole way with the keyboard, and it is seen where I am"
+    ],
+    "`fetch` of a `data:` address": [
+     "look.spec.ts > all text can be read on what is really behind it"
+    ],
+    "the page runs its scripts although JavaScript is off": [
+     "look.spec.ts > without JavaScript > everything can be read, and it says what is missing"
+    ],
+    "page.route: a script is not held back, a module is not replaced": [
+     "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back",
+     "tool.spec.ts > an answer that is pressed before the script is there is not lost"
+    ],
+    "no download event": [
+     "tool.spec.ts > the six samples: one question, one press, and the download has the answer"
+    ],
+    "other": [
+     "tool.spec.ts > the picture of a question shows the place on the form, for a sample too"
+    ],
+    "`animationend` never comes": [
+     "tool.spec.ts > the opening: rows at once on a phone, one by one when somebody asks, and over when it has run"
+    ]
+   }
+  }
+ },
+ "examples": {
+  "chromium-cdp": {
+   "one file into an input": 1,
+   "two files into an input with multiple": 2,
+   "one file from the disk": 1,
+   "input.multiple": true,
+   "new DataTransfer(), for a drop": "object",
+   "a download from a blob": "a.txt",
+   "a download from the server": "a.txt",
+   "fetch of a data: address": "abc",
+   "JavaScript switched off": "No script",
+   "a style for pages without JavaScript": true,
+   "media rules that do not fit this browser": [],
+   "Tab goes from button to button": [
+    "A",
+    "BUTTON",
+    "INPUT",
+    "BUTTON"
+   ],
+   "Tab from a field that has the focus": "BUTTON",
+   "animationend": "in",
+   "a button that fades in, by its role": 1,
+   "a button by role, name in two parts": 1,
+   "a script held back with page.route": [
+    "not yet",
+    "came"
+   ],
+   "a module made up with route.fulfill": 7,
+   "a fetch answered with route.fulfill": "seven",
+   "which files the page loaded": [
+    "/a.css",
+    "/a.js"
+   ]
+  },
+  "chromium": {
+   "one file into an input": 1,
+   "two files into an input with multiple": 2,
+   "one file from the disk": 1,
+   "input.multiple": true,
+   "new DataTransfer(), for a drop": "object",
+   "a download from a blob": "a.txt",
+   "a download from the server": "a.txt",
+   "fetch of a data: address": "abc",
+   "JavaScript switched off": "No script",
+   "a style for pages without JavaScript": true,
+   "media rules that do not fit this browser": [],
+   "Tab goes from button to button": [
+    "A",
+    "BUTTON",
+    "INPUT",
+    "BUTTON"
+   ],
+   "Tab from a field that has the focus": "BUTTON",
+   "animationend": "in",
+   "a button that fades in, by its role": 1,
+   "a button by role, name in two parts": 1,
+   "a script held back with page.route": [
+    "not yet",
+    "came"
+   ],
+   "a module made up with route.fulfill": 7,
+   "a fetch answered with route.fulfill": "seven",
+   "which files the page loaded": [
+    "/a.css",
+    "/a.js"
+   ]
+  },
+  "obscura": {
+   "one file into an input": "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined",
+   "two files into an input with multiple": "Error: locator.setInputFiles: Error: Non-multiple file input can only accept single file",
+   "one file from the disk": "Error: locator.setInputFiles: ReferenceError: DataTransfer is not defined",
+   "new DataTransfer(), for a drop": "Error: page.evaluate: ReferenceError: DataTransfer is not defined",
+   "a download from a blob": "Error: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"download\"",
+   "a download from the server": "Error: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"download\"",
+   "fetch of a data: address": "Error: page.evaluate: AbortError: net::ERR_FAILED",
+   "JavaScript switched off": "ran",
+   "a style for pages without JavaScript": false,
+   "media rules that do not fit this browser": [],
+   "Tab goes from button to button": [
+    "BODY",
+    "BODY",
+    "BODY",
+    "BODY"
+   ],
+   "Tab from a field that has the focus": "INPUT",
+   "animationend": "never",
+   "a button that fades in, by its role": 1,
+   "a button by role, name in two parts": 1,
+   "a script held back with page.route": [
+    "came",
+    "came"
+   ],
+   "a fetch answered with route.fulfill": "seven",
+   "which files the page loaded": []
+  }
+ }
+}

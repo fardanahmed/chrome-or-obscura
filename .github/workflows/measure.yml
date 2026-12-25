@@ -6,6 +6,9 @@ on:
       rounds:
         description: Which rounds, as a list
         default: '[1, 2, 3, 4, 5]'
+      projects:
+        description: Which projects, as a list
+        default: '["stack-to-sheet", "stack-to-sheet-without-one-rule", "review-desk", "one-column", "portfolio"]'
 
 # The browser under test is somebody else's program. It gets no secret and no right to write.
 permissions:
@@ -18,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [stack-to-sheet, stack-to-sheet-without-one-rule, review-desk]
+        project: ${{ fromJson(inputs.projects) }}
         round: ${{ fromJson(inputs.rounds) }}
     steps:
       - uses: actions/checkout@v7
