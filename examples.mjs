@@ -215,6 +215,38 @@ const examples = {
         return Promise.race([done, new Promise((resolve) => setTimeout(resolve, 1500, 'waits'))]);
       }),
   },
+  'a script that route.abort() should stop': {
+    html: '<script src="/late.js"></script>',
+    before: (page) => page.route('**/late.js', (route) => route.abort()),
+    see: (page) => page.evaluate(() => window.late ?? 'stopped'),
+  },
+  'the place of a line in an SVG picture': {
+    html: '<svg width="100" height="100" style="display:block"><path d="M10 10H60V40" fill="none" stroke="red"/></svg>',
+    see: (page) => page.evaluate(() => { const { width, height } = document.querySelector('path').getBoundingClientRect(); return [width, height]; }),
+  },
+  'a grid cell over several rows': {
+    html: '<div style="display:grid;grid-template-columns:100px 100px;width:200px"><b style="grid-row:1 / span 9;font:20px/20px sans-serif">a</b><p style="grid-column:2;margin:0;height:50px">b</p><p style="grid-column:2;margin:0;height:50px">c</p></div>',
+    see: (page) => page.evaluate(() => ['b', 'p', 'div'].map((name) => { const { top, height } = document.querySelector(name).getBoundingClientRect(); return [top, height].map(Math.round); })),
+  },
+  'an answer from a worker': {
+    html: 'x',
+    see: (page) =>
+      page.evaluate(async () => {
+        const ask = (type) =>
+          new Promise((resolve) => {
+            try {
+              const worker = new Worker('/worker.js', { type });
+              worker.onmessage = ({ data }) => resolve(data);
+              worker.onerror = () => resolve('error');
+              worker.postMessage(1);
+            } catch (error) {
+              resolve(error.name);
+            }
+            setTimeout(resolve, 2000, 'no answer');
+          });
+        return [await ask('classic'), await ask('module')];
+      }),
+  },
   'a button that fades in, by its role': {
     html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
     see: (page) => page.getByRole('button', { name: 'Go' }).count(),
@@ -267,7 +299,7 @@ const server = createServer((request, response) => {
   const type = types[pathname.split('.')[1]];
   response.statusCode = type || pathname === '/file' ? 200 : 404;
   response.setHeader('content-type', type ?? 'text/plain');
-  response.end(pathname === '/late.js' ? 'window.late = "came"' : '');
+  response.end({ '/late.js': 'window.late = "came"', '/worker.js': 'onmessage = ({ data }) => postMessage(data + 1)' }[pathname] ?? '');
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
