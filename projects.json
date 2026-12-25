@@ -1,0 +1,12 @@
+{
+  "stack-to-sheet": {
+    "repository": "https://github.com/fardanahmed/stack-to-sheet",
+    "commit": "bf4c361d0fbd09377e8a92c65d3d0bfc457c389e",
+    "arguments": ["--project=chromium"]
+  },
+  "review-desk": {
+    "repository": "https://github.com/fardanahmed/review-desk",
+    "commit": "02235d5e2f4bbf675bcadd9994aa5588e6a8d11a",
+    "arguments": []
+  }
+}
