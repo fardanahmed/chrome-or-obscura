@@ -207,13 +207,17 @@ const examples = {
   },
   'a font held back with page.route': {
     html: '<style>@font-face { font-family: Late; src: url(/late.woff2) }</style><p style="font-family:Late">x</p>',
-    before: (page) => page.route('**/late.woff2', () => {}),
-    goto: { waitUntil: 'commit' },
-    see: (page) =>
-      page.evaluate(() => {
-        const done = document.fonts.load('16px Late').then(() => 'done', () => 'failed');
+    see: async (page) => {
+      let asked = 'not asked';
+      await page.route('**/late.woff2?2', () => { asked = 'asked'; });
+      const font = await page.evaluate(() => {
+        const late = new FontFace('Late 2', 'url(/late.woff2?2)');
+        document.fonts.add(late);
+        const done = document.fonts.load('16px "Late 2"').then(() => 'done', () => 'failed');
         return Promise.race([done, new Promise((resolve) => setTimeout(resolve, 1500, 'waits'))]);
-      }),
+      });
+      return [asked, font];
+    },
   },
   'a script that route.abort() should stop': {
     html: '<script src="/late.js"></script>',
@@ -237,17 +241,9 @@ const examples = {
     html: '<svg width="100" height="100" style="display:block"><path d="M10 10H60V40" fill="none" stroke="red"/></svg>',
     see: (page) => page.evaluate(() => { const { width, height } = document.querySelector('path').getBoundingClientRect(); return [width, height]; }),
   },
-  'a title beside three rows, on one baseline': {
-    html: '<div style="display:grid;grid-template-columns:100px 100px;align-items:baseline;width:200px"><b style="grid-row:span 3;font:40px/40px sans-serif">a</b><p style="margin:0;height:50px">b</p><p style="margin:0;height:50px">c</p></div>',
-    see: (page) => page.evaluate(() => Math.round(document.querySelector('div').getBoundingClientRect().height)),
-  },
-  '@media (scripting: enabled)': {
-    html: '<style>@media (scripting: enabled) { p { opacity: 0 } }</style><p>x</p>',
-    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity),
-  },
-  ':is() with a longer path inside': {
-    html: '<style>[data-a]:not(.b) :is(.c .d p, #e) { opacity: 0 }</style><main data-a><div class="c"><div class="d"><p>x</p></div></div></main>',
-    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity),
+  'a title beside a long text, on one baseline: how many pixels lower is it': {
+    html: `<div style="display:grid;grid-template-columns:100px 300px;align-items:baseline;font:20px/20px sans-serif"><b>a</b><p style="margin:0">${'word '.repeat(60)}</p></div>`,
+    see: (page) => page.evaluate(() => { const [title, text] = ['b', 'p'].map((name) => document.querySelector(name).getBoundingClientRect().top); return Math.round(title - text); }),
   },
   'empty space between two blocks: how many places has it': {
     html: '<div><p>a</p> <p>b</p></div>',

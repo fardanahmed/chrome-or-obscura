@@ -13,21 +13,28 @@ const round = `(r) => [r.left, r.top, r.right, r.bottom].map(Math.round)`;
 const open = async (url, width, height, options) => { const page = await (await browser.newContext({ viewport: { width, height }, ...options })).newPage(); await page.goto(url); await page.waitForTimeout(1500); return page; };
 const one = 'http://127.0.0.1:4173/';
 const mine = 'http://127.0.0.1:4330';
-const rules = {
-  'as it is': '',
-  'align-items: start': '.list.big > div { align-items: start !important }',
-  'title in one row': '.list.big h2 { grid-row: auto !important }',
-  'no space around the link': '.list.big h2 a { padding-block: 0 !important }',
-  'no gap': '.list.big > div { gap: 0 !important }',
-  'one-line titles': '.list.big h2 { white-space: nowrap; overflow: hidden }',
-  'plain font': '.list.big * { font: 20px/24px sans-serif !important }',
-  'columns in pixels': '.list.big > div { grid-template-columns: 600px 700px !important }',
-};
-for (const [name, css] of Object.entries(rules)) await say(`list, ${name}`, async () => {
-  const page = await open(`${mine}/writing/`, 1440, 900);
-  await page.evaluate((css) => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }, css);
-  await page.waitForTimeout(300);
-  return page.evaluate(() => [...document.querySelectorAll('.list.big > div')].slice(0, 3).map((d) => { const top = (e) => Math.round(e.getBoundingClientRect().top - d.getBoundingClientRect().top); return { height: Math.round(d.getBoundingClientRect().height), title: top(d.querySelector('h2')), text: top(d.querySelector('p')) }; }));
+await say('one-column: lines with and without the blank places', async () => {
+  const page = await open(one, 1280, 720);
+  await page.locator('.tool a[href="#write"]').click();
+  await page.waitForTimeout(2500);
+  return page.evaluate(() => [false, true].map((skip) => {
+    const paper = document.querySelector('.tool .paper');
+    const box = paper.getBoundingClientRect(); const lines = []; const texts = [];
+    const walker = document.createTreeWalker(paper, NodeFilter.SHOW_TEXT); const range = document.createRange();
+    while (walker.nextNode()) {
+      if (skip && !walker.currentNode.data.trim()) continue;
+      range.selectNodeContents(walker.currentNode);
+      for (const r of range.getClientRects()) { const y = r.top - box.top + r.height / 2 + r.height * 0.82 * 0.35; if (!r.width) continue; if (lines.length && Math.abs(lines.at(-1) - y) < 6) continue; lines.push(y); texts.push(walker.currentNode.data.trim().slice(0, 8)); }
+    }
+    return [lines.length, texts.join('|')];
+  }));
 });
-await say('list, its HTML', async () => (await open(`${mine}/writing/`, 1440, 900)).evaluate(() => document.querySelector('.list.big > div').outerHTML));
+await say('one-column: is a held font asked for', async () => {
+  const page = await open(one, 1280, 720);
+  const asked = [];
+  await page.route(/carlito.*woff2?$/, (route) => { asked.push(route.request().url().split('/').pop()); });
+  await page.goto(`${one}?again#write`, { waitUntil: 'commit' });
+  await page.waitForTimeout(3000);
+  return { asked, papers: await page.locator('.tool .paper h1').count(), status: await page.evaluate(() => document.fonts.status) };
+});
 process.exit();
