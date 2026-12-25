@@ -85,6 +85,14 @@ const examples = {
       return seen;
     },
   },
+  'Tab from a field that has the focus': {
+    html: '<input aria-label="A"><button>B</button>',
+    see: async (page) => {
+      await page.locator('input').focus();
+      await page.keyboard.press('Tab');
+      return page.evaluate(() => document.activeElement.tagName);
+    },
+  },
   'animationend': {
     html: `<style>@keyframes in { from { opacity: 0 } } p { animation: in .2s both .2s }</style><p>x</p>
       <script>addEventListener('animationend', (event) => (window.ended = event.animationName))</script>`,
