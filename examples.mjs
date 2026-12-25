@@ -220,6 +220,19 @@ const examples = {
     before: (page) => page.route('**/late.js', (route) => route.abort()),
     see: (page) => page.evaluate(() => window.late ?? 'stopped'),
   },
+  'a module that route.abort() should stop': {
+    html: '<script type="module" src="/late.js"></script>',
+    before: (page) => page.route('**/late.js', (route) => route.abort()),
+    see: (page) => page.evaluate(() => window.late ?? 'stopped'),
+  },
+  'a script that came once, then route.abort() and a reload': {
+    html: '<script src="/late.js"></script>',
+    see: async (page) => {
+      await page.route('**/late.js', (route) => route.abort());
+      await page.reload();
+      return page.evaluate(() => window.late ?? 'stopped');
+    },
+  },
   'the place of a line in an SVG picture': {
     html: '<svg width="100" height="100" style="display:block"><path d="M10 10H60V40" fill="none" stroke="red"/></svg>',
     see: (page) => page.evaluate(() => { const { width, height } = document.querySelector('path').getBoundingClientRect(); return [width, height]; }),
