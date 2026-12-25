@@ -121,8 +121,18 @@
      "large-letters.spec.js > letters twice as big fit a phone"
     ],
     "a PDF in the size the page asks for: refused, with a clear message": [
-     "page.spec.js > the saved PDF reads back in the same order",
-     "page.spec.js > the preview has as many pages as the PDF"
+     "page.spec.js > the saved PDF reads back in the same order"
+    ],
+    "other": [
+     "page.spec.js > the preview has as many pages as the PDF",
+     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
+     "page.spec.js > when the script does not come, the sample is there after three seconds",
+     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
+     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
+     "page.spec.js > the line never runs through a word",
+     "page.spec.js > beside a long resume the whole left column can be read",
+     "page.spec.js > the line is drawn again when the letters have arrived",
+     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
     ],
     "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
      "page.spec.js > the sample in the page is what the tool says about it today",
@@ -147,18 +157,6 @@
      "page.spec.js > a file can be dropped anywhere, and dragged text is left alone",
      "page.spec.js > nothing is sent anywhere",
      "page.spec.js > no accessibility problems, and it fits every width"
-    ],
-    "other": [
-     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
-     "page.spec.js > when the script does not come, the sample is there after three seconds",
-     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
-     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
-     "page.spec.js > the line never runs through a word",
-     "page.spec.js > the line is drawn again when the letters have arrived",
-     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
-    ],
-    "the layout is different": [
-     "page.spec.js > beside a long resume the whole left column can be read"
     ],
     "no download event": [
      "page.spec.js > saving: the PDF gets the name of the person, and the text is a file too"
@@ -288,9 +286,8 @@
     "`<meta http-equiv=\"refresh\">` sends nobody on": [
      "smoke.spec.ts > the old project address still works"
     ],
-    "the layout is different": [
+    "a link to a place further down stays at the top": [
      "smoke.spec.ts > an article on a wide screen has a card beside it that stays in view and never covers the text",
-     "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript",
      "smoke.spec.ts > / at 1440 px: \"Write to me\" in the header reaches the contact block",
      "smoke.spec.ts > / at 390 px: \"Write to me\" in the header reaches the contact block",
      "smoke.spec.ts > / at 320 px: \"Write to me\" in the header reaches the contact block",
@@ -304,6 +301,7 @@
     "other": [
      "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
      "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
+     "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript",
      "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
     ],
     "\"back\" starts at the top of the page again": [
