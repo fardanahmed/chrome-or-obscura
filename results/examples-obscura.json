@@ -51,6 +51,7 @@
  "a module worker that uses import.meta": "Cannot use 'import.meta' outside a module",
  "a worker that fails, heard with addEventListener": "nothing",
  "structuredClone that hands over a buffer": "Failed to execute 'structuredClone': unsupported transfer.",
+ "the worker of pdf.js by itself": "Cannot use 'import.meta' outside a module",
  "the text of a PDF with pdf.js": "nothing in 10 seconds",
  "the same without its worker": "Failed to execute 'structuredClone': unsupported transfer.",
  "a button that fades in, by its role": 1,
