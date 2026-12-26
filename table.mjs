@@ -26,12 +26,13 @@ const causes = [
   ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"|"letters": 32/],
   ['`@media (scripting: none)` is applied, so the buttons are hidden', /waiting for getByRole\('button', \{ name: (\/Shown on the form\/|'Look at the form')/],
   ['a link to a place further down stays at the top', /Locator:\s+(locator\('#contact'\)|getByRole\('heading', \{ name: 'Quarter hours')/],
+  // 33 and 34: the first point of a list takes two lines in Obscura.
   ['the layout is different', /expect\(locator\)\.toBeInViewport|fits\.ts|under the glass|expect\(received\)\.toBeCloseTo|188 x 58|\[data-answer="1"\] at 390|title - text\)|Expected: 33\s+Received: 34/],
   // Looked at one by one, on the real page and with the smallest page in examples.mjs.
   ['no file chooser event', /waiting for event "filechooser"/],
   ['long text is not split into CSS columns', /not\.toHaveCount\(expected\) failed\s+Locator:\s+locator\('\.tool \.paper'\)/],
   ['arrow keys do not move a slider', /Received: "Line 1 of 16/],
-  ['a module worker can\'t use `import.meta`, so pdf.js waits for ever', /^>.*const crossed = await page\.evaluate/m],
+  ['pdf.js opens no PDF: its worker stops at `import.meta`, and the error is not heard', /^>.*const crossed = await page\.evaluate/m],
   ['`getComputedStyle(e, "::before")` gives the style of e', /^>.*expect\.poll\(\(\) => lit\(/m],
   ['a text or a line in a picture measures itself and gets other numbers', /^>.*(first\.top > tint\.top|of hand\) expect|'part-time'.*getClientRects)/m],
 ];
