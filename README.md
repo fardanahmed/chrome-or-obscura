@@ -24,8 +24,9 @@ In all five rounds the same number of tests passed. I saw no crash of Obscura. S
 - put a file into the page or wait for a download,
 - go through the page with the Tab key,
 - jump to a place on a page, or go back and expect to be where they were,
-- hold back or replace scripts with `page.route`,
+- hold back scripts or fonts with `page.route`, or replace modules,
 - switch JavaScript off,
+- read PDFs with pdf.js, or split a long text into CSS columns,
 - measure the layout. Some differences were one pixel, others put a button outside the screen.
 
 ## Time and memory
@@ -53,16 +54,21 @@ A test stops at its first problem, so there may be more behind it.
 | A file can't be given to the page (`DataTransfer`, `input.multiple`) | | 22 | 12 | 15 | [#1406](https://github.com/h4ckf0r0day/obscura/issues/1406) (fix open), [#1831](https://github.com/h4ckf0r0day/obscura/issues/1831) |
 | `@media (scripting: none)` is applied although JavaScript runs, and hides the buttons | | | | 15 | not found |
 | A link to a place further down stays at the top | 10 |  |  |  | not found |
-| The layout is different |  |  | 8 |  | "long-tail CSS" is on their list of limits |
+| The layout is different | 1 | 1 | 8 |  | "long-tail CSS" is on their list of limits |
 | No download event | | 1 | 4 | | [#1541](https://github.com/h4ckf0r0day/obscura/issues/1541) |
 | `fetch()` of a `data:` address | | | 2 | 1 | [#907](https://github.com/h4ckf0r0day/obscura/issues/907) |
-| A PDF in the size the page asks for. It says so clearly |  | 1 |  |  | not found |
+| A PDF in the size the page asks for. It says so clearly |  | 1 |  |  | "full CSS paged media" is on their list of limits |
 | Tab moves no focus | | | 1 | 1 | a fix, [#1354](https://github.com/h4ckf0r0day/obscura/pull/1354), was closed without a merge |
-| `page.route` doesn't hold back a script, or replace a module | | | 1 | 1 | [#643](https://github.com/h4ckf0r0day/obscura/issues/643) is close |
+| `page.route` doesn't hold back a script or a font, or stop or replace a module |  | 2 | 1 | 1 | [#643](https://github.com/h4ckf0r0day/obscura/issues/643) is close |
 | JavaScript can't be switched off | | | 1 | 1 | not found |
 | `<meta http-equiv="refresh">`, `animationend`, "back" at the old place, list of loaded files | 2 | | 1 | 1 | [#2006](https://github.com/h4ckf0r0day/obscura/issues/2006), [#2034](https://github.com/h4ckf0r0day/obscura/issues/2034), the others not found |
 | My test starts Chromium with a switch that Obscura can't know | 1 | 1 | 1 | 3 | not their fault |
-| Not looked into. At least one of these waits for a file chooser | 4 | 9 |  |  | |
+| A text, or a line in an SVG picture, asks for its own place and gets another one | 2 | 1 |  |  | not found |
+| A long text isn't split into CSS columns |  | 2 |  |  | not found |
+| No file chooser event |  | 1 |  |  | not found |
+| The arrow keys don't move a slider |  | 1 |  |  | [#1096](https://github.com/h4ckf0r0day/obscura/issues/1096) |
+| A module worker can't use `import.meta`, so pdf.js waits forever for its worker |  | 1 |  |  | not found |
+| `getComputedStyle(e, '::before')` gives the style of `e` itself | 1 |  |  |  | not found |
 
 "Not found" means: not in their issues when I searched on 26 December 2026.
 
@@ -70,7 +76,7 @@ One of these looked like the whole story of Stack to Sheet: the style rule that 
 
 ## The smallest page for each
 
-`examples.mjs` has a page of a few lines for each cause. 27 small things, 6 of them the same in both browsers:
+`examples.mjs` has a page of a few lines for each cause. 40 small things, 7 of them the same in both browsers:
 
 | | Chromium | Obscura |
 |---|---|---|
@@ -83,7 +89,7 @@ One of these looked like the whole story of Stack to Sheet: the style rule that 
 | A link to `#down`, 3,000 pixels below | goes there | stays at the top |
 | `javaScriptEnabled: false` | scripts don't run | scripts run |
 
-The list is made of things that failed, so 6 of 27 is not a score.
+The list is made of things that failed, so 7 of 40 is not a score.
 
 ## How it was done
 
