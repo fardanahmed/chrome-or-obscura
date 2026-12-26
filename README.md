@@ -61,22 +61,24 @@ A test stops at its first problem, so there may be more behind it.
 | Tab moves no focus | | | 1 | 1 | a fix, [#1354](https://github.com/h4ckf0r0day/obscura/pull/1354), was closed without a merge |
 | `page.route` doesn't hold back a script or a font, or stop or replace a module |  | 2 | 1 | 1 | [#643](https://github.com/h4ckf0r0day/obscura/issues/643) is close |
 | JavaScript can't be switched off | | | 1 | 1 | not found |
-| `<meta http-equiv="refresh">`, `animationend`, "back" at the old place, list of loaded files | 2 | | 1 | 1 | [#2006](https://github.com/h4ckf0r0day/obscura/issues/2006), [#2034](https://github.com/h4ckf0r0day/obscura/issues/2034), the others not found |
+| `<meta http-equiv="refresh">`, `animationend`, "back" at the old place, list of loaded files | 2 | | 1 | 1 | [#2006](https://github.com/h4ckf0r0day/obscura/issues/2006) and [#2034](https://github.com/h4ckf0r0day/obscura/issues/2034), each with a fix waiting; the others not found |
 | My test starts Chromium with a switch that Obscura can't know | 1 | 1 | 1 | 3 | not their fault |
 | A text, or a line in an SVG picture, asks for its own place and gets another one | 2 | 1 |  |  | not found |
 | A long text isn't split into CSS columns |  | 2 |  |  | not found |
 | No file chooser event |  | 1 |  |  | not found |
 | The arrow keys don't move a slider |  | 1 |  |  | [#1096](https://github.com/h4ckf0r0day/obscura/issues/1096) |
-| A module worker can't use `import.meta`, so pdf.js waits forever for its worker |  | 1 |  |  | not found |
+| pdf.js opens no PDF: its worker stops at `import.meta` (more below) |  | 1 |  |  | not found |
 | `getComputedStyle(e, '::before')` gives the style of `e` itself | 1 |  |  |  | not found |
 
 "Not found" means: not in their issues when I searched on 26 December 2026.
 
 One of these looked like the whole story of Stack to Sheet: the style rule that hides 15 tests' buttons. So I took that one rule out of my page and ran everything again. It didn't help: 1 test passed instead of 2, and the tests stopped by files went from 15 to 27. Chromium lost one as well (39 of 40), because my test for pages without JavaScript needs that rule.
 
+pdf.js shows the same on a small scale. Its worker stops with "Cannot use 'import.meta' outside a module". For a broken worker pdf.js has a way out: it does the work in the page instead. But it listens for the error with `addEventListener`, and in Obscura only `onerror` is told. So nothing happened in 10 seconds. Then I skipped the worker by hand, and the next gap came: `structuredClone` can't hand over a buffer.
+
 ## The smallest page for each
 
-`examples.mjs` has a page of a few lines for each cause. 40 small things, 7 of them the same in both browsers:
+`examples.mjs` has a page of a few lines for each cause. 44 small things, 7 of them the same in both browsers:
 
 | | Chromium | Obscura |
 |---|---|---|
@@ -89,7 +91,7 @@ One of these looked like the whole story of Stack to Sheet: the style rule that 
 | A link to `#down`, 3,000 pixels below | goes there | stays at the top |
 | `javaScriptEnabled: false` | scripts don't run | scripts run |
 
-The list is made of things that failed, so 7 of 40 is not a score.
+The list is made of things that failed, so 7 of 44 is not a score.
 
 ## How it was done
 

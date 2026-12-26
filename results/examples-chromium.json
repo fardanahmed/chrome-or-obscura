@@ -50,6 +50,10 @@
  ],
  "a title beside a long text, on one baseline: how many pixels lower is it": 0,
  "a module worker that uses import.meta": "string",
+ "a worker that fails, heard with addEventListener": "heard",
+ "structuredClone that hands over a buffer": 3,
+ "the text of a PDF with pdf.js": "its text",
+ "the same without its worker": "its text",
  "a button that fades in, by its role": 1,
  "a button by role, name in two parts": 1,
  "a script held back with page.route": [

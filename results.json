@@ -164,7 +164,7 @@
     "the layout is different": [
      "page.spec.js > the line of a resume written here goes from line to line, also after typing"
     ],
-    "a module worker can't use `import.meta`, so pdf.js waits for ever": [
+    "pdf.js opens no PDF: its worker stops at `import.meta`, and the error is not heard": [
      "page.spec.js > the line never runs through a word"
     ],
     "no download event": [
@@ -898,6 +898,10 @@
    ],
    "a title beside a long text, on one baseline: how many pixels lower is it": 0,
    "a module worker that uses import.meta": "string",
+   "a worker that fails, heard with addEventListener": "heard",
+   "structuredClone that hands over a buffer": 3,
+   "the text of a PDF with pdf.js": "its text",
+   "the same without its worker": "its text",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -963,6 +967,10 @@
    ],
    "a title beside a long text, on one baseline: how many pixels lower is it": 0,
    "a module worker that uses import.meta": "string",
+   "a worker that fails, heard with addEventListener": "heard",
+   "structuredClone that hands over a buffer": 3,
+   "the text of a PDF with pdf.js": "its text",
+   "the same without its worker": "its text",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -1027,6 +1035,10 @@
    ],
    "a title beside a long text, on one baseline: how many pixels lower is it": 1180,
    "a module worker that uses import.meta": "Cannot use 'import.meta' outside a module",
+   "a worker that fails, heard with addEventListener": "nothing",
+   "structuredClone that hands over a buffer": "Failed to execute 'structuredClone': unsupported transfer.",
+   "the text of a PDF with pdf.js": "nothing in 10 seconds",
+   "the same without its worker": "Failed to execute 'structuredClone': unsupported transfer.",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
