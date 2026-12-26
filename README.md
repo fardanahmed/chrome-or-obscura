@@ -67,18 +67,18 @@ A test stops at its first problem, so there may be more behind it.
 | A long text isn't split into CSS columns |  | 2 |  |  | not found |
 | No file chooser event |  | 1 |  |  | not found |
 | The arrow keys don't move a slider |  | 1 |  |  | [#1096](https://github.com/h4ckf0r0day/obscura/issues/1096) |
-| pdf.js opens no PDF: its worker stops at `import.meta` (more below) |  | 1 |  |  | not found |
+| pdf.js opens no PDF: three gaps in a row, see below |  | 1 |  |  | not found |
 | `getComputedStyle(e, '::before')` gives the style of `e` itself | 1 |  |  |  | not found |
 
 "Not found" means: not in their issues when I searched on 26 December 2026.
 
 One of these looked like the whole story of Stack to Sheet: the style rule that hides 15 tests' buttons. So I took that one rule out of my page and ran everything again. It didn't help: 1 test passed instead of 2, and the tests stopped by files went from 15 to 27. Chromium lost one as well (39 of 40), because my test for pages without JavaScript needs that rule.
 
-pdf.js shows the same on a small scale. Its worker stops with "Cannot use 'import.meta' outside a module". For a broken worker pdf.js has a way out: it does the work in the page instead. But it listens for the error with `addEventListener`, and in Obscura only `onerror` is told. So nothing happened in 10 seconds. Then I skipped the worker by hand, and the next gap came: `structuredClone` can't hand over a buffer.
+Behind the PDF that didn't open there are three gaps in a row. The worker of pdf.js stops with "Cannot use 'import.meta' outside a module". pdf.js is prepared for a broken worker and would do the work in the page instead. But it listens for the failure with `addEventListener`, and Obscura tells only `onerror`. So nothing came in 10 seconds. Then I loaded the worker's code into the page myself, and the third gap showed: `structuredClone` can't hand over a buffer.
 
 ## The smallest page for each
 
-`examples.mjs` has a page of a few lines for each cause. 44 small things, 7 of them the same in both browsers:
+`examples.mjs` has a page of a few lines for each cause. 45 small things, 7 of them the same in both browsers:
 
 | | Chromium | Obscura |
 |---|---|---|
@@ -91,7 +91,7 @@ pdf.js shows the same on a small scale. Its worker stops with "Cannot use 'impor
 | A link to `#down`, 3,000 pixels below | goes there | stays at the top |
 | `javaScriptEnabled: false` | scripts don't run | scripts run |
 
-The list is made of things that failed, so 7 of 44 is not a score.
+The list is made of things that failed, so 7 of 45 is not a score.
 
 ## How it was done
 

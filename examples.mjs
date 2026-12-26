@@ -274,6 +274,19 @@ const examples = {
         }
       }),
   },
+  'the worker of pdf.js by itself': {
+    html: 'x',
+    see: (page) =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const worker = new Worker('/worker.js', { type: 'module' });
+            worker.onmessage = ({ data }) => resolve(data.action);
+            worker.onerror = ({ message }) => resolve(message || 'error');
+            setTimeout(resolve, 3000, 'no answer');
+          }),
+      ),
+  },
   'the text of a PDF with pdf.js': { html: 'x', see: (page) => page.evaluate(readPdf, false) },
   'the same without its worker': { html: 'x', see: (page) => page.evaluate(readPdf, true) },
   'a button that fades in, by its role': {
