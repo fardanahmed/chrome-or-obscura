@@ -1,13 +1,26 @@
 // node examples.mjs: the smallest page for each cause of a failure. COLUMN says which browser, as in run.mjs.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const { chromium } = createRequire(new URL('work/stack-to-sheet/package.json', import.meta.url))('@playwright/test');
 const file = (name) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('x') });
 
 /** How far down the page is, in thousands of pixels. */
 const thousands = (page) => page.evaluate(() => Math.round(scrollY / 1000));
+
+/** The real pdf.js and a form of Stack to Sheet. `first`: load the worker's file in the page, then pdf.js starts no worker. */
+const readPdf = async (first) => {
+  if (first) globalThis.pdfjsWorker = await import('/worker.js');
+  const { getDocument, GlobalWorkerOptions } = await import('/pdf.js');
+  GlobalWorkerOptions.workerSrc = '/worker.js';
+  const data = new Uint8Array(await (await fetch('/form.pdf')).arrayBuffer());
+  const read = getDocument({ data }).promise.then(
+    async (pdf) => ((await (await pdf.getPage(1)).getTextContent()).items.length ? 'its text' : 'no text'),
+    ({ message }) => message,
+  );
+  return Promise.race([read, new Promise((resolve) => setTimeout(resolve, 10_000, 'nothing in 10 seconds'))]);
+};
 
 /** `html` is the page, `see` is what a test would look at. The right answer is what Chromium says. */
 const examples = {
@@ -238,6 +251,31 @@ const examples = {
           }),
       ),
   },
+  'a worker that fails, heard with addEventListener': {
+    html: 'x',
+    see: (page) =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            new Worker('/fails.js').addEventListener('error', () => resolve('heard'));
+            setTimeout(resolve, 3000, 'nothing');
+          }),
+      ),
+  },
+  'structuredClone that hands over a buffer': {
+    html: 'x',
+    see: (page) =>
+      page.evaluate(() => {
+        const bytes = new Uint8Array([1, 2, 3]);
+        try {
+          return structuredClone(bytes, { transfer: [bytes.buffer] }).length;
+        } catch ({ message }) {
+          return message;
+        }
+      }),
+  },
+  'the text of a PDF with pdf.js': { html: 'x', see: (page) => page.evaluate(readPdf, false) },
+  'the same without its worker': { html: 'x', see: (page) => page.evaluate(readPdf, true) },
   'a button that fades in, by its role': {
     html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
     see: (page) => page.getByRole('button', { name: 'Go' }).count(),
@@ -280,9 +318,18 @@ const examples = {
   },
 };
 
+const library = 'work/stack-to-sheet/node_modules/pdfjs-dist/legacy/build';
+const files = {
+  '/late.js': 'window.late = "came"',
+  '/meta.js': 'postMessage(typeof import.meta.url)',
+  '/fails.js': 'throw new Error("on purpose")',
+  '/pdf.js': readFileSync(`${library}/pdf.min.mjs`),
+  '/worker.js': readFileSync(`${library}/pdf.worker.min.mjs`),
+  '/form.pdf': readFileSync('work/stack-to-sheet/public/samples/grant-01.pdf'),
+};
 const server = createServer((request, response) => {
   const { pathname } = new URL(request.url, 'http://localhost');
-  const types = { css: 'text/css', js: 'text/javascript' };
+  const types = { css: 'text/css', js: 'text/javascript', pdf: 'application/pdf' };
   if (pathname.startsWith('/page/')) {
     response.setHeader('content-type', 'text/html; charset=utf-8');
     return response.end(`<!doctype html><title>x</title><body>${examples[decodeURIComponent(pathname.slice(6))].html}`);
@@ -290,7 +337,7 @@ const server = createServer((request, response) => {
   const type = types[pathname.split('.')[1]];
   response.statusCode = type || pathname === '/file' ? 200 : 404;
   response.setHeader('content-type', type ?? 'text/plain');
-  response.end({ '/late.js': 'window.late = "came"', '/meta.js': 'postMessage(typeof import.meta.url)' }[pathname] ?? '');
+  response.end(files[pathname] ?? '');
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
