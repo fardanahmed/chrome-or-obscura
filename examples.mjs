@@ -150,6 +150,94 @@ const examples = {
     html: 'x',
     see: async (page) => (await page.pdf({ format: 'A4' })).subarray(0, 4).toString(),
   },
+  'a click that opens the file chooser': {
+    html: '<input type="file">',
+    see: async (page) => {
+      const chooser = page.waitForEvent('filechooser', { timeout: 5000 }).then(() => 'filechooser');
+      await Promise.all([chooser, page.locator('input').click()]);
+      return chooser;
+    },
+  },
+  'arrow keys on a slider': {
+    html: '<input type="range" min="0" max="9" value="4">',
+    see: async (page) => {
+      const slider = page.locator('input');
+      await slider.press('ArrowRight');
+      const right = await slider.inputValue();
+      await slider.press('Home');
+      return [right, await slider.inputValue()];
+    },
+  },
+  'long text in columns: how many are there': {
+    html: `<div style="width:200px;height:100px;column-width:200px;column-gap:0;column-fill:auto;font:20px/20px sans-serif">${'<p style="margin:0">x</p>'.repeat(18)}</div>`,
+    see: (page) => page.evaluate(() => document.querySelector('div').scrollWidth / 200),
+  },
+  'an animation while it runs, and after it': {
+    html: '<style>@keyframes hide { from, to { opacity: 0 } } p { animation: hide 3s }</style><p>x</p>',
+    see: async (page) => {
+      const opacity = () => page.evaluate(() => getComputedStyle(document.querySelector('p')).opacity);
+      const first = await opacity();
+      await page.waitForTimeout(4000);
+      return [first, await opacity()];
+    },
+  },
+  'the style of ::before': {
+    html: '<style>p::before { content: "a"; opacity: 0 }</style><p>x</p>',
+    see: (page) => page.evaluate(() => getComputedStyle(document.querySelector('p'), '::before').opacity),
+  },
+  'a short text in a wide box: how wide is the text': {
+    html: '<p style="width:500px">ab</p>',
+    see: (page) =>
+      page.evaluate(() => {
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('p'));
+        return range.getBoundingClientRect().width < 100 ? 'as wide as the letters' : 'as wide as the box';
+      }),
+  },
+  'a word that may not break: in how many pieces is it': {
+    html: '<p style="width:270px;font:16px sans-serif">Software Engineer at Somewhere, <span style="white-space:nowrap">part-time</span></p>',
+    see: (page) => page.evaluate(() => document.querySelector('span').getClientRects().length),
+  },
+  'a font held back with page.route': {
+    html: '<style>@font-face { font-family: Late; src: url(/late.woff2) }</style><p style="font-family:Late">x</p>',
+    before: (page) => page.route('**/late.woff2', () => {}),
+    goto: { waitUntil: 'commit' },
+    see: async (page) => {
+      await page.waitForTimeout(1500);
+      return page.evaluate(() => document.fonts.status);
+    },
+  },
+  'a script that route.abort() should stop': {
+    html: '<script src="/late.js"></script>',
+    before: (page) => page.route('**/late.js', (route) => route.abort()),
+    see: (page) => page.evaluate(() => window.late ?? 'stopped'),
+  },
+  'a module that route.abort() should stop': {
+    html: '<script type="module" src="/late.js"></script>',
+    before: (page) => page.route('**/late.js', (route) => route.abort()),
+    see: (page) => page.evaluate(() => window.late ?? 'stopped'),
+  },
+  'the place of a line in an SVG picture': {
+    html: '<svg width="100" height="100" style="display:block"><path d="M10 10H60V40" fill="none" stroke="red"/></svg>',
+    see: (page) => page.evaluate(() => { const { width, height } = document.querySelector('path').getBoundingClientRect(); return [width, height]; }),
+  },
+  'a title beside a long text, on one baseline: how many pixels lower is it': {
+    html: `<div style="display:grid;grid-template-columns:100px 300px;align-items:baseline;font:20px/20px sans-serif"><b>a</b><p style="margin:0">${'word '.repeat(60)}</p></div>`,
+    see: (page) => page.evaluate(() => { const [title, text] = ['b', 'p'].map((name) => document.querySelector(name).getBoundingClientRect().top); return Math.round(title - text); }),
+  },
+  'a module worker that uses import.meta': {
+    html: 'x',
+    see: (page) =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const worker = new Worker('/meta.js', { type: 'module' });
+            worker.onmessage = ({ data }) => resolve(data);
+            worker.onerror = ({ message }) => resolve(message || 'error');
+            setTimeout(resolve, 3000, 'no answer');
+          }),
+      ),
+  },
   'a button that fades in, by its role': {
     html: '<style>@keyframes in { from { opacity: 0 } } div { animation: in .2s both .2s }</style><div><button>Go</button></div>',
     see: (page) => page.getByRole('button', { name: 'Go' }).count(),
@@ -202,7 +290,7 @@ const server = createServer((request, response) => {
   const type = types[pathname.split('.')[1]];
   response.statusCode = type || pathname === '/file' ? 200 : 404;
   response.setHeader('content-type', type ?? 'text/plain');
-  response.end(pathname === '/late.js' ? 'window.late = "came"' : '');
+  response.end({ '/late.js': 'window.late = "came"', '/meta.js': 'postMessage(typeof import.meta.url)' }[pathname] ?? '');
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 

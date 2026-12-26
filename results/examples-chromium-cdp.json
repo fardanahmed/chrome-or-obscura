@@ -28,6 +28,28 @@
  ],
  "a PDF in the size the page asks for": "%PDF",
  "a PDF in A4": "%PDF",
+ "a click that opens the file chooser": "filechooser",
+ "arrow keys on a slider": [
+  "5",
+  "0"
+ ],
+ "long text in columns: how many are there": 4,
+ "an animation while it runs, and after it": [
+  "0",
+  "1"
+ ],
+ "the style of ::before": "0",
+ "a short text in a wide box: how wide is the text": "as wide as the letters",
+ "a word that may not break: in how many pieces is it": 1,
+ "a font held back with page.route": "loading",
+ "a script that route.abort() should stop": "stopped",
+ "a module that route.abort() should stop": "stopped",
+ "the place of a line in an SVG picture": [
+  50,
+  30
+ ],
+ "a title beside a long text, on one baseline: how many pixels lower is it": 0,
+ "a module worker that uses import.meta": "string",
  "a button that fades in, by its role": 1,
  "a button by role, name in two parts": 1,
  "a script held back with page.route": [

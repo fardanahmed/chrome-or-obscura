@@ -16,7 +16,7 @@ const causes = [
   ['no download event', /waiting for event "download"/],
   ['`fetch` of a `data:` address', /AbortError: net::ERR_FAILED/],
   ['Tab moves no focus', /Tab never reached|^Error: "Stack to Sheet/],
-  ['page.route: a script is not held back, a module is not replaced', /returned HTTP 404|Review desk' \}\)\s+Expected: 0|"no question left"/],
+  ['page.route: a script or a font is not held back, a module is not stopped or replaced', /returned HTTP 404|Review desk' \}\)\s+Expected: 0|"no question left"|locator\('\.tool \.before'\)|^>.*await opacity\(\)\)\.toEqual/m],
   ['`animationend` never comes', /locator\('\.play'\)/],
   ['`<meta http-equiv="refresh">` sends nobody on', /time-off-service/],
   ['"back" starts at the top of the page again', /Expected: > \d+\s+Received:\s+0/],
@@ -26,7 +26,14 @@ const causes = [
   ['a switch for Chromium, which Obscura can\'t know (letters twice as large)', /"32px"|"letters": 32/],
   ['`@media (scripting: none)` is applied, so the buttons are hidden', /waiting for getByRole\('button', \{ name: (\/Shown on the form\/|'Look at the form')/],
   ['a link to a place further down stays at the top', /Locator:\s+(locator\('#contact'\)|getByRole\('heading', \{ name: 'Quarter hours')/],
-  ['the layout is different', /expect\(locator\)\.toBeInViewport|fits\.ts|under the glass|expect\(received\)\.toBeCloseTo|188 x 58|\[data-answer="1"\] at 390/],
+  ['the layout is different', /expect\(locator\)\.toBeInViewport|fits\.ts|under the glass|expect\(received\)\.toBeCloseTo|188 x 58|\[data-answer="1"\] at 390|title - text\)|Expected: 33\s+Received: 34/],
+  // Looked at one by one, on the real page and with the smallest page in examples.mjs.
+  ['no file chooser event', /waiting for event "filechooser"/],
+  ['long text is not split into CSS columns', /not\.toHaveCount\(expected\) failed\s+Locator:\s+locator\('\.tool \.paper'\)/],
+  ['arrow keys do not move a slider', /Received: "Line 1 of 16/],
+  ['a module worker can\'t use `import.meta`, so pdf.js waits for ever', /^>.*const crossed = await page\.evaluate/m],
+  ['`getComputedStyle(e, "::before")` gives the style of e', /^>.*expect\.poll\(\(\) => lit\(/m],
+  ['a text or a line in a picture measures itself and gets other numbers', /^>.*(first\.top > tint\.top|of hand\) expect|'part-time'.*getClientRects)/m],
 ];
 const other = 'other';
 const cause = ({ errors = [] }) => causes.find(([, sign]) => sign.test(errors.join('\n')))?.[0] ?? other;

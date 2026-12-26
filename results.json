@@ -123,16 +123,9 @@
     "a PDF in the size the page asks for: refused, with a clear message": [
      "page.spec.js > the saved PDF reads back in the same order"
     ],
-    "other": [
+    "long text is not split into CSS columns": [
      "page.spec.js > the preview has as many pages as the PDF",
-     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line",
-     "page.spec.js > when the script does not come, the sample is there after three seconds",
-     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one",
-     "page.spec.js > the line of a resume written here goes from line to line, also after typing",
-     "page.spec.js > the line never runs through a word",
-     "page.spec.js > beside a long resume the whole left column can be read",
-     "page.spec.js > the line is drawn again when the letters have arrived",
-     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
+     "page.spec.js > beside a long resume the whole left column can be read"
     ],
     "no `DataTransfer`, no `input.multiple`: files can't be given to the page": [
      "page.spec.js > the sample in the page is what the tool says about it today",
@@ -158,8 +151,27 @@
      "page.spec.js > nothing is sent anywhere",
      "page.spec.js > no accessibility problems, and it fits every width"
     ],
+    "arrow keys do not move a slider": [
+     "page.spec.js > with the keyboard it goes from line to line, and the slider says the line"
+    ],
+    "page.route: a script or a font is not held back, a module is not stopped or replaced": [
+     "page.spec.js > when the script does not come, the sample is there after three seconds",
+     "page.spec.js > the line is drawn again when the letters have arrived"
+    ],
+    "a text or a line in a picture measures itself and gets other numbers": [
+     "page.spec.js > the pictures end below their arrow, and nothing lies on the words of the first one"
+    ],
+    "the layout is different": [
+     "page.spec.js > the line of a resume written here goes from line to line, also after typing"
+    ],
+    "a module worker can't use `import.meta`, so pdf.js waits for ever": [
+     "page.spec.js > the line never runs through a word"
+    ],
     "no download event": [
      "page.spec.js > saving: the PDF gets the name of the person, and the text is a file too"
+    ],
+    "no file chooser event": [
+     "page.spec.js > beside the text box, a PDF can be checked and the reading line hidden, but not on the sample"
     ]
    }
   },
@@ -298,14 +310,18 @@
      "smoke.spec.ts > /writing/six-people-one-slot/ at 390 px: \"Write to me\" in the header reaches the contact block",
      "smoke.spec.ts > /writing/six-people-one-slot/ at 320 px: \"Write to me\" in the header reaches the contact block"
     ],
-    "other": [
-     "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both",
+    "`getComputedStyle(e, \"::before\")` gives the style of e": [
+     "smoke.spec.ts > the picture on the first screen: each line of the paper has its line in the app, and pointing at one lights up both"
+    ],
+    "a text or a line in a picture measures itself and gets other numbers": [
      "smoke.spec.ts > the glass never covers the handwriting, and with reduced motion nothing on the first screen moves",
-     "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript",
-     "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
+     "smoke.spec.ts > the first screen says who I am, shows the ways on and has one filled button, with or without JavaScript"
     ],
     "\"back\" starts at the top of the page again": [
      "smoke.spec.ts > a link to a demo opens it with nothing over its first line, and one \"back\" returns to the same place"
+    ],
+    "the layout is different": [
+     "smoke.spec.ts > the lists read well: first lines level, the paperwork projects first, and a phone gets the demo before the long text"
     ]
    }
   },
@@ -426,7 +442,7 @@
     }
    },
    "causes": {
-    "page.route: a script is not held back, a module is not replaced": [
+    "page.route: a script or a font is not held back, a module is not stopped or replaced": [
      "desk.spec.ts > a press before the script is there is not lost"
     ],
     "no download event": [
@@ -642,7 +658,7 @@
     "the page runs its scripts although JavaScript is off": [
      "look.spec.ts > without JavaScript > everything can be read, and it says what is missing"
     ],
-    "page.route: a script is not held back, a module is not replaced": [
+    "page.route: a script or a font is not held back, a module is not stopped or replaced": [
      "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back"
     ],
     "`animationend` never comes": [
@@ -813,7 +829,7 @@
     "the page runs its scripts although JavaScript is off": [
      "look.spec.ts > without JavaScript > everything can be read, and it says what is missing"
     ],
-    "page.route: a script is not held back, a module is not replaced": [
+    "page.route: a script or a font is not held back, a module is not stopped or replaced": [
      "picture.spec.ts > the picture for a question shows the place of the field, also on a turned page, and is given back",
      "tool.spec.ts > an answer that is pressed before the script is there is not lost"
     ],
@@ -860,6 +876,28 @@
    ],
    "a PDF in the size the page asks for": "%PDF",
    "a PDF in A4": "%PDF",
+   "a click that opens the file chooser": "filechooser",
+   "arrow keys on a slider": [
+    "5",
+    "0"
+   ],
+   "long text in columns: how many are there": 4,
+   "an animation while it runs, and after it": [
+    "0",
+    "1"
+   ],
+   "the style of ::before": "0",
+   "a short text in a wide box: how wide is the text": "as wide as the letters",
+   "a word that may not break: in how many pieces is it": 1,
+   "a font held back with page.route": "loading",
+   "a script that route.abort() should stop": "stopped",
+   "a module that route.abort() should stop": "stopped",
+   "the place of a line in an SVG picture": [
+    50,
+    30
+   ],
+   "a title beside a long text, on one baseline: how many pixels lower is it": 0,
+   "a module worker that uses import.meta": "string",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -903,6 +941,28 @@
    ],
    "a PDF in the size the page asks for": "%PDF",
    "a PDF in A4": "%PDF",
+   "a click that opens the file chooser": "filechooser",
+   "arrow keys on a slider": [
+    "5",
+    "0"
+   ],
+   "long text in columns: how many are there": 4,
+   "an animation while it runs, and after it": [
+    "0",
+    "1"
+   ],
+   "the style of ::before": "0",
+   "a short text in a wide box: how wide is the text": "as wide as the letters",
+   "a word that may not break: in how many pieces is it": 1,
+   "a font held back with page.route": "loading",
+   "a script that route.abort() should stop": "stopped",
+   "a module that route.abort() should stop": "stopped",
+   "the place of a line in an SVG picture": [
+    50,
+    30
+   ],
+   "a title beside a long text, on one baseline: how many pixels lower is it": 0,
+   "a module worker that uses import.meta": "string",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
@@ -945,6 +1005,28 @@
    ],
    "a PDF in the size the page asks for": "Error: page.pdf: Protocol error (Page.printToPDF): Page.printToPDF does not yet support CSS @page sizing (preferCSSPageSize=true)",
    "a PDF in A4": "%PDF",
+   "a click that opens the file chooser": "Error: page.waitForEvent: Timeout 5000ms exceeded while waiting for event \"filechooser\"",
+   "arrow keys on a slider": [
+    "4",
+    "4"
+   ],
+   "long text in columns: how many are there": 1,
+   "an animation while it runs, and after it": [
+    "0",
+    "0"
+   ],
+   "the style of ::before": "1",
+   "a short text in a wide box: how wide is the text": "as wide as the box",
+   "a word that may not break: in how many pieces is it": 2,
+   "a font held back with page.route": "loaded",
+   "a script that route.abort() should stop": "stopped",
+   "a module that route.abort() should stop": "came",
+   "the place of a line in an SVG picture": [
+    0,
+    0
+   ],
+   "a title beside a long text, on one baseline: how many pixels lower is it": 1180,
+   "a module worker that uses import.meta": "Cannot use 'import.meta' outside a module",
    "a button that fades in, by its role": 1,
    "a button by role, name in two parts": 1,
    "a script held back with page.route": [
